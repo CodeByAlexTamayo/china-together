@@ -19,6 +19,8 @@ Shared planning dashboard for Alex (AT, red `#861211`) and Nico (NL, black `#0E2
 - **Site built:** `index.html` + `css/style.css` + `js/store.js` (the one data module, localStorage key `china2027.data.v1`) + `js/china.js` (simplified lon/lat China outline) + `js/app.js` (all 5 sections).
 - **Images:** ElevenLabs `creative_generate_image` works. 13 layers were generated with Seedream 5.5 (flow "China Dashboard – image layers"), the paper background was keyed out to real alpha, and they are saved as `assets/*.webp`. If a file is missing, the SVG placeholder in the same spot shows instead.
 - **Preview:** `.claude/launch.json` → `python -m http.server 8427`. Opening `index.html` directly also works.
+- **Hosted:** public repo https://github.com/CodeByAlexTamayo/china-together, served by GitHub Pages from `main` (root) at https://codebyalextamayo.github.io/china-together/. Push to `main` = deploy (~1 min). Commit author for this repo: `Alex <363709112+CodeByAlexTamayo@users.noreply.github.com>` (local git config only). GitHub CLI: `C:\Program Files\GitHub CLI\gh.exe`.
+- **Public repo:** never commit the reference folders (they're in `.gitignore`), real bookings, passport/ID details or prices from private confirmations.
 
 ## Next steps
 1. Alex reviews the look; swap any layer by replacing its `.webp` file (same name).
