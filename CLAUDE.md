@@ -22,7 +22,9 @@ Shared planning dashboard for Alex (AT, red `#861211`) and Nico (NL, black `#0E2
 - **Hosted:** public repo https://github.com/CodeByAlexTamayo/china-together, served by GitHub Pages from `main` (root) at https://codebyalextamayo.github.io/china-together/. Push to `main` = deploy (~1 min). Commit author for this repo: `Alex <363709112+CodeByAlexTamayo@users.noreply.github.com>` (local git config only). GitHub CLI: `C:\Program Files\GitHub CLI\gh.exe`.
 - **Public repo:** never commit the reference folders (they're in `.gitignore`), real bookings, passport/ID details or prices from private confirmations.
 
+- **Sync (Phase 2, built, waiting for Supabase keys):** `js/config.js` (empty = this-device-only), `js/sync.js` (e-mail link sign-in, one `plans` row with a version number, compare-and-set saves, realtime, offline cache), `js/merge.js` (three-way merge by record id and field). Setup: `supabase/SETUP.md` + `supabase/setup.sql` (members allowlist with RLS; the real e-mails live only in the database, never in the repo). Tested against a mocked Supabase client; not yet against the real project.
+
 ## Next steps
-1. Alex reviews the look; swap any layer by replacing its `.webp` file (same name).
-2. Phase 2: hosting + shared database behind `store` (Supabase?), see BRIEF §11.
+1. Alex creates the Supabase project (supabase/SETUP.md) and sends Project URL + anon key → put them in `js/config.js`, push, test sign-in live.
+2. Alex reviews the look; swap any layer by replacing its `.webp` file (same name).
 3. Optional: a higher-detail China outline (Natural Earth) in `js/china.js`.

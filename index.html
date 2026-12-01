@@ -34,7 +34,7 @@
   <div class="wrap topbar-in">
     <span class="tb-left"><b>China 2027</b> · 16–30 April · ⏳ <span id="countdown">…</span></span>
     <div class="tb-right">
-      <span class="proto" title="Phase 1: saved only in this browser on this device. Not shared with the other person yet.">Prototype · this device only</span>
+      <span class="proto" id="syncStatus" title="Saved only in this browser on this device. Not shared with the other person yet.">This device only</span>
       <div class="who" role="radiogroup" aria-label="Who are you?">
         <span class="who-q">Who are you?</span>
         <button type="button" role="radio" data-who="AT" class="who-btn at">AT</button>
@@ -241,15 +241,18 @@
 <footer class="foot">
   <div class="wrap foot-in">
     <span class="zh">一路平安</span>
-    <span>Alex <b style="color:#E9A6A5">AT</b> &amp; Nico <b>NL</b> · Phase 1 prototype: saved in this browser only, not synced yet. Sample content is marked “example”.</span>
+    <span>Alex <b style="color:#E9A6A5">AT</b> &amp; Nico <b>NL</b> · Signed in, the plan is shared between you two; otherwise it stays on this device. Sample content is marked “example”.</span>
   </div>
 </footer>
 
 <dialog id="modal" class="modal"><form method="dialog" id="modalForm" class="modal-form"></form></dialog>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+<script src="js/config.js"></script>
 <script src="js/store.js"></script>
 <script src="js/china.js"></script>
+<script src="js/merge.js"></script>
 <script src="js/app.js"></script>
+<script type="module" src="js/sync.js"></script>
 </body>
 </html>

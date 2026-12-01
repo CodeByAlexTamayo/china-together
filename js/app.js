@@ -95,7 +95,9 @@
       a.href = URL.createObjectURL(new Blob([S.exportJSON()], { type: 'application/json' }));
       a.download = 'china-2027-plan.json'; a.click();
     }
-    if (act === 'reset' && await confirmBox('Reset to sample data?', 'Everything you entered on this device will be replaced by the example data.', 'Reset')) { S.reset(); toast('Sample data restored'); }
+    if (act === 'reset' && await confirmBox('Reset to sample data?', window.sync?.active
+      ? '<b>This replaces the shared plan for both of you</b> with the example data. Export a copy first if you might want it back.'
+      : 'Everything you entered on this device will be replaced by the example data.', 'Reset')) { S.reset(); toast('Sample data restored'); }
     dm.hidden = true;
   });
   $('#importFile').addEventListener('change', async (e) => {

@@ -155,7 +155,8 @@
     try { localStorage.setItem(KEY, JSON.stringify(data)); return true; }
     catch (e) { alert('Could not save. The browser storage may be full (large pictures?).'); return false; }
   }
-  function commit() { persist(); listeners.forEach((fn) => fn(data)); }
+  // source: 'local' (an edit on this device → sync pushes it) or 'remote' (arrived from the shared plan)
+  function commit(source = 'local') { persist(); listeners.forEach((fn) => fn(data, source)); }
 
   /* ---------- votes & Match (BRIEF §7 + §10) ---------- */
   function voteState(p) {
@@ -243,7 +244,9 @@
     on(fn) { listeners.push(fn); },
     commit,
     get who() { return localStorage.getItem(WHO_KEY) || 'AT'; },
-    set who(v) { localStorage.setItem(WHO_KEY, v); listeners.forEach((fn) => fn(data)); },
+    set who(v) { localStorage.setItem(WHO_KEY, v); listeners.forEach((fn) => fn(data, 'who')); },
+    /* Phase 2 hook: the sync module swaps in the shared plan without echoing it back */
+    replaceAll(d, source = 'remote') { data = d; commit(source); },
     city(id) { return data.cities.find((c) => c.id === id); },
     cityForDate(iso) {
       const cs = [...data.cities].sort((a, b) => a.order - b.order);
