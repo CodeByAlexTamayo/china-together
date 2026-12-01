@@ -1,0 +1,12 @@
+# Reference images stay on the laptop (not ours to publish)
+Color palette/
+Dashboards inpiration/
+Pictures inspiration/
+interface visualization/
+
+# Local tooling
+.claude/
+*.log
+Thumbs.db
+desktop.ini
+.DS_Store

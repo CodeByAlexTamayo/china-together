@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>China, together. · 16–30 April 2027</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23861211'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='white' font-family='serif'%3E印%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- SVG defs shared by placeholders -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="wc" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="3" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="18"/>
+      <feGaussianBlur stdDeviation="2.2"/>
+    </filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="6"/></filter>
+    <linearGradient id="gMt1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B7574"/><stop offset="1" stop-color="#2B7574" stop-opacity="0"/></linearGradient>
+    <linearGradient id="gMt2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12484C"/><stop offset="1" stop-color="#7FA8A4" stop-opacity="0"/></linearGradient>
+    <linearGradient id="gMt3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5E8FA0"/><stop offset="1" stop-color="#A9C3CC" stop-opacity="0"/></linearGradient>
+  </defs>
+</svg>
+
+<a class="skip" href="#kalender">Skip to Kalender</a>
+
+<!-- ===== TOP BAR ===== -->
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <span class="tb-left"><b>China 2027</b> · 16–30 April · ⏳ <span id="countdown">…</span></span>
+    <div class="tb-right">
+      <span class="proto" title="Phase 1: saved only in this browser on this device. Not shared with the other person yet.">Prototype · this device only</span>
+      <div class="who" role="radiogroup" aria-label="Who are you?">
+        <span class="who-q">Who are you?</span>
+        <button type="button" role="radio" data-who="AT" class="who-btn at">AT</button>
+        <button type="button" role="radio" data-who="NL" class="who-btn nl">NL</button>
+      </div>
+      <button type="button" class="icon-btn" id="dataMenuBtn" aria-haspopup="true" aria-expanded="false" title="Data: export, import, reset">⋯</button>
+      <div class="data-menu glass" id="dataMenu" hidden>
+        <button type="button" data-act="export">Export data (.json)</button>
+        <label class="as-btn">Import data… <input type="file" accept="application/json" id="importFile" hidden></label>
+        <button type="button" data-act="reset">Reset to sample data</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Sections">
+  <div class="wrap nav-in">
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navLinks">☰ Menu</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#home">Home</a><a href="#kalender">Kalender</a><a href="#places">Favorite places</a><a href="#budget">Budget tracker</a><a href="#next">Next Steps</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<!-- ===== HOME ===== -->
+<section id="home" class="sec sec-home">
+  <div class="art art-hero" data-asset="hero" aria-hidden="true">
+    <svg viewBox="0 0 900 520" preserveAspectRatio="xMinYMax slice">
+      <g filter="url(#wc)">
+        <path d="M0 260 L60 150 L110 190 L170 70 L230 180 L280 140 L340 230 L420 120 L480 210 L560 160 L640 260 L900 300 L900 520 L0 520Z" fill="url(#gMt3)" opacity=".45"/>
+        <path d="M0 320 L80 200 L130 250 L200 130 L250 240 L300 200 L360 300 L430 210 L500 300 L600 280 L900 360 L900 520 L0 520Z" fill="url(#gMt1)" opacity=".55"/>
+        <path d="M0 400 L90 280 L140 320 L210 230 L270 330 L330 360 L420 320 L520 390 L900 430 L900 520 L0 520Z" fill="url(#gMt2)" opacity=".7"/>
+      </g>
+      <rect y="330" width="900" height="50" fill="#F7F6F2" opacity=".6" filter="url(#soft)"/>
+      <path d="M210 520 C200 470 260 450 240 420 C225 395 270 380 320 372 C380 362 420 350 520 352" stroke="#EAF0F0" stroke-width="16" fill="none" opacity=".85" filter="url(#rough)"/>
+      <g fill="#063154"><circle cx="246" cy="408" r="4"/><path d="M241 412 h10 l3 20 h-16z"/><circle cx="262" cy="402" r="4"/><path d="M257 406 h10 l3 20 h-16z" fill="#2B7574"/></g>
+      <g stroke="#0E2931" stroke-width="2" fill="none" opacity=".55"><path d="M90 300 v-60 M78 262 l12-14 l12 14 M74 280 l16-16 l16 16"/></g>
+    </svg>
+  </div>
+  <div class="wrap home-grid">
+    <div class="hero-copy">
+      <div class="kicker">Home</div>
+      <h1 class="hero-title">China, together.</h1>
+      <div class="hero-sub">Unser Urlaub · 16–30 April 2027</div>
+      <div class="zh hero-zh">中国 · 二〇二七</div>
+      <div class="hero-stats" id="heroStats"></div>
+    </div>
+    <div class="glass map-panel">
+      <div class="map-head">
+        <div><div class="kicker">Our route</div><div class="serif map-title" id="mapTitle">4 cities · 15 days</div></div>
+        <button type="button" class="btn ghost sm" id="editRouteBtn">Edit route</button>
+      </div>
+      <div class="map-stage">
+        <div class="art art-mapwash" data-asset="map-wash" aria-hidden="true">
+          <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><g filter="url(#wc)" opacity=".5">
+            <ellipse cx="200" cy="150" rx="170" ry="110" fill="#9FC3BE"/><ellipse cx="240" cy="170" rx="90" ry="70" fill="#E6C9A0" opacity=".6"/>
+            <ellipse cx="140" cy="120" rx="80" ry="60" fill="#A9C3CC"/></g></svg>
+        </div>
+        <svg id="map" class="map-svg" role="img" aria-label="Map of China with our route"></svg>
+        <div class="map-pop glass" id="mapPop" hidden></div>
+      </div>
+      <div class="map-legend" id="mapLegend"></div>
+    </div>
+  </div>
+  <svg class="trans-ink" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true">
+    <path class="ink-draw" d="M-10 46 C200 14 320 58 500 34 S820 12 1010 40 S1160 28 1210 22" stroke="#0E2931" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <g transform="translate(1010,40) rotate(-8)"><path d="M-14 0 L14 0 M4 0 L-6 -10 M4 0 L-6 10 M-12 0 L-16 -5 M-12 0 L-16 5" stroke="#0E2931" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>
+  </svg>
+</section>
+
+<!-- ===== KALENDER ===== -->
+<section id="kalender" class="sec sec-cal">
+  <div class="art art-stroke" data-asset="stroke-blue" aria-hidden="true">
+    <svg viewBox="0 0 1200 500" preserveAspectRatio="none"><path d="M-50 430 C250 380 380 260 620 230 S1000 120 1260 40" stroke="#9DBBD0" stroke-width="140" fill="none" stroke-linecap="round" opacity=".45" filter="url(#wc)"/>
+    <g fill="#C9A227" opacity=".7"><circle cx="980" cy="160" r="3"/><circle cx="1010" cy="140" r="2"/><circle cx="1040" cy="190" r="2.5"/><circle cx="90" cy="380" r="2"/></g></svg>
+  </div>
+  <div class="wrap">
+    <div class="kicker">16 – 30 April · China time (UTC+8)</div>
+    <h2>Kalender</h2>
+    <div class="cal-grid">
+      <div class="glass cal-main">
+        <div class="cal-toolbar">
+          <div class="seg" role="tablist" aria-label="Calendar view">
+            <button type="button" role="tab" data-view="trip" class="on">Trip</button>
+            <button type="button" role="tab" data-view="week">Week</button>
+            <button type="button" role="tab" data-view="day">Day</button>
+          </div>
+          <div class="cal-nav" id="calNav"></div>
+          <button type="button" class="btn sm" id="addEventBtn">+ Event</button>
+        </div>
+        <div id="calBody" class="cal-body"></div>
+        <div class="cal-hint">Drag an event to another day or time · click it to edit · keyboard: Tab to it, Enter to edit</div>
+      </div>
+      <aside class="glass plan-panel" aria-label="Planning panel">
+        <div class="panel-title serif">Planning</div>
+        <div id="planLists"></div>
+        <div class="tray-head"><span>To schedule</span> <span class="count" id="trayCount">0</span></div>
+        <div id="tray" class="tray" data-drop="tray"></div>
+      </aside>
+    </div>
+  </div>
+  <div class="mist-fade" aria-hidden="true"></div>
+</section>
+
+<!-- ===== FAVORITE PLACES ===== -->
+<section id="places" class="sec sec-places">
+  <div class="art art-green" data-asset="wash-green" aria-hidden="true">
+    <svg viewBox="0 0 1200 600" preserveAspectRatio="none"><g filter="url(#wc)">
+      <path d="M0 300 C200 180 380 260 560 200 S900 160 1200 240 L1200 600 L0 600Z" fill="#6FA585" opacity=".35"/>
+      <path d="M0 380 C260 300 420 360 620 310 S980 290 1200 340 L1200 600 L0 600Z" fill="#2E7D5B" opacity=".3"/></g></svg>
+  </div>
+  <div class="art art-dragon" data-asset="dragon" aria-hidden="true">
+    <svg viewBox="0 0 600 800">
+      <g filter="url(#rough)">
+        <path d="M560 40 C420 90 480 200 380 240 C270 285 330 390 230 430 C130 470 190 580 110 620 C60 645 50 700 80 760" fill="none" stroke="#2B7574" stroke-width="40" stroke-linecap="round" opacity=".28"/>
+        <path d="M560 40 C420 90 480 200 380 240 C270 285 330 390 230 430 C130 470 190 580 110 620 C60 645 50 700 80 760" fill="none" stroke="#12484C" stroke-width="2.5" stroke-dasharray="3 11" stroke-linecap="round"/>
+        <g fill="none" stroke="#12484C" stroke-width="2.4" opacity=".7"><path d="M400 230 q24 -36 0 -60 M300 340 q30 -30 6 -66 M200 470 q30 -24 12 -66"/></g>
+      </g>
+      <g transform="translate(70,760) rotate(160)"><path d="M0 0 C34 -24 70 -12 82 12 C64 10 52 18 46 30 C30 18 12 18 0 0Z" fill="#12484C"/><circle cx="52" cy="6" r="3.5" fill="#C9A227"/>
+        <path d="M70 -6 C94 -36 118 -30 130 -48 M64 24 C94 36 112 30 136 42" stroke="#861211" stroke-width="2.4" fill="none"/></g>
+      <g fill="none" stroke="#5E8FA0" stroke-width="2" opacity=".6"><path d="M420 720 c20 -30 60 -30 80 0 c20 30 60 30 80 0"/><path d="M380 760 c20 -30 60 -30 80 0 c20 30 60 30 80 0"/></g>
+    </svg>
+  </div>
+  <div class="wrap places-wrap">
+    <div class="kicker">Vote together · 1 = must do, 5 = skip</div>
+    <h2>Favorite places</h2>
+    <div class="hand places-hand">the favorite places</div>
+    <div class="strip" id="strip"></div>
+    <div class="filters glass">
+      <label>City <select id="fCity"></select></label>
+      <label>Category <select id="fCat"></select></label>
+      <label>Sort <select id="fSort"><option value="prio">by priority</option><option value="new">newest first</option><option value="city">by city</option></select></label>
+      <label class="chk"><input type="checkbox" id="fMine"> waiting for my vote</label>
+    </div>
+    <div id="cards" class="cards"></div>
+  </div>
+  <svg class="trans-ridge" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 150 L0 92 L90 52 L160 82 L260 30 L340 76 L420 56 L520 96 L620 40 L720 86 L820 46 L940 92 L1040 50 L1120 82 L1200 60 L1200 150Z" fill="#12484C" opacity=".14"/>
+    <path d="M0 150 L0 112 L120 80 L220 106 L330 70 L460 112 L580 80 L700 114 L820 78 L960 110 L1080 86 L1200 102 L1200 150Z" fill="#EDF2F4"/>
+    <path class="ink-draw" d="M0 112 L120 80 L220 106 L330 70 L460 112 L580 80 L700 114 L820 78 L960 110 L1080 86 L1200 102" fill="none" stroke="#063154" stroke-width="1.6" opacity=".55"/>
+  </svg>
+</section>
+
+<!-- ===== BUDGET ===== -->
+<section id="budget" class="sec sec-budget">
+  <div class="art art-lines" data-asset="budget-lines" aria-hidden="true">
+    <svg viewBox="0 0 1200 600" preserveAspectRatio="xMinYMid slice"><g fill="none" stroke="#063154" stroke-width="1.3" opacity=".55">
+      <path d="M0 460 L40 260 Q60 200 80 260 L100 330 L130 180 Q150 120 170 190 L200 300 L230 220 Q250 170 270 230 L300 380"/>
+      <path d="M20 470 L60 300 Q75 260 90 300 L110 350 M150 470 L170 260 Q185 220 200 270 L220 360"/>
+      <path d="M260 470 v-60 h46 v60 M250 410 h66 l-33 -22 z M256 388 h54 M266 388 v-26 h34 v26 M260 362 h46 l-23 -16z"/>
+      <path d="M0 520 C150 500 300 540 450 515 S750 495 1200 520"/><path d="M0 545 C200 525 350 560 550 540 S850 520 1200 548"/>
+      <path d="M60 300 q20 -60 50 -10 q15 -50 40 0 M100 300 v80"/></g>
+      <g fill="#E07A3F" opacity=".5"><circle cx="283" cy="398" r="3"/><circle cx="120" cy="420" r="2"/></g></svg>
+  </div>
+  <div class="wrap budget-wrap">
+    <div class="kicker">EUR · starting allocation</div>
+    <h2>Budget tracker</h2>
+    <div class="totals" id="totals"></div>
+    <div class="budget-grid">
+      <div class="glass b-bars"><div class="panel-title">Allocation vs used</div><div id="bars"></div>
+        <div class="legend-mini"><span><i class="sw used"></i>used (committed + paid)</span><span><i class="sw est"></i>estimate</span><span><i class="sw alloc"></i>allocation</span></div>
+      </div>
+      <div class="glass b-costs">
+        <div class="panel-title row-between"><span>Costs</span><span class="btns"><button type="button" class="btn ghost sm" id="allocBtn">Edit allocation</button><button type="button" class="btn ghost sm" id="transferBtn">Transfer from colchón</button><button type="button" class="btn sm" id="addCostBtn">+ Cost</button></span></div>
+        <div id="costList" class="cost-list"></div>
+        <div class="rate" id="rate"></div>
+      </div>
+    </div>
+    <div id="rings" class="rings"></div>
+  </div>
+  <svg class="trans-wave" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 V40 C140 10 260 60 420 36 S720 6 880 34 S1100 50 1200 26 V70Z" fill="#12484C" opacity=".35"/><path d="M0 70 V52 C160 30 300 70 460 48 S760 24 920 46 S1110 60 1200 40 V70Z" fill="#12484C"/></svg>
+</section>
+
+<!-- ===== NEXT STEPS ===== -->
+<section id="next" class="sec sec-next">
+  <div class="art art-teal" data-asset="wash-teal" aria-hidden="true">
+    <svg viewBox="0 0 1200 600" preserveAspectRatio="none"><g filter="url(#wc)"><ellipse cx="420" cy="320" rx="520" ry="260" fill="#2B7574" opacity=".55"/><ellipse cx="900" cy="250" rx="380" ry="200" fill="#0E2931" opacity=".35"/></g></svg>
+  </div>
+  <div class="art art-river" data-asset="river" aria-hidden="true">
+    <svg viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M-20 60 C200 40 260 160 460 150 S760 80 900 170 S1100 280 1220 260" stroke="#BFD6E6" stroke-width="26" fill="none" stroke-linecap="round" opacity=".75" filter="url(#rough)"/>
+    <path d="M-20 60 C200 40 260 160 460 150 S760 80 900 170 S1100 280 1220 260" stroke="#fff" stroke-width="4" fill="none" opacity=".6"/></svg>
+  </div>
+  <div class="wrap next-wrap">
+    <div class="kicker light">Who does what</div>
+    <h2 class="light">Next Steps</h2>
+    <div class="glass next-panel">
+      <div class="next-head">
+        <div class="seg" role="tablist" aria-label="Lists">
+          <button type="button" role="tab" data-tab="todos" class="on">To-do</button>
+          <button type="button" role="tab" data-tab="packing">Packing list</button>
+          <button type="button" role="tab" data-tab="links">Useful links</button>
+        </div>
+        <div class="progress" id="progress"></div>
+      </div>
+      <div class="next-filters" id="nextFilters"></div>
+      <div id="nextList" class="next-list"></div>
+      <form id="nextAdd" class="next-add" autocomplete="off"></form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span class="zh">一路平安</span>
+    <span>Alex <b style="color:#E9A6A5">AT</b> &amp; Nico <b>NL</b> · Phase 1 prototype: saved in this browser only, not synced yet. Sample content is marked “example”.</span>
+  </div>
+</footer>
+
+<dialog id="modal" class="modal"><form method="dialog" id="modalForm" class="modal-form"></form></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="js/store.js"></script>
+<script src="js/china.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
