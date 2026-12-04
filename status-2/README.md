@@ -1,5 +1,30 @@
 # Status 2: minimal watercolour, phone first
 
+Side by side: open `/compare.html` (desktop 1440 × 900 and phone 390 × 844 at the same time).
+
+## What changed (cover & photo pass, Dec 2026)
+- Order: cover, route map, Kalender + planning, cities, budget, places, to-dos.
+- Cover: a new ink painting that is clearly China (Great Wall, Guilin karst peaks, river, two walkers). Big centred "CHINA" in Manrope 200 with wide spacing; the letters blur in one by one, then the 中国 seal, dates and route fade up.
+- Motion (`js/motion.js`): fine ink threads drift across the cover and bend away from the mouse or finger; sections rise in as you scroll. Everything stays still with "reduce motion".
+- Cities: photo covers (Temple of Heaven, Xi'an city wall, panda, the Bund) in the style of a travel magazine, name at the bottom, and the Google Maps code (plus code + coordinates) on every card.
+- Kalender: white day cells; each kind of event has its own colour and line icon (flight, train, hotel, activity, restaurant, extra).
+- Places: photo-cover cards with title and Google Maps link on the picture.
+- Swap any picture by replacing the `.webp` with the same name in `assets/`.
+
+## What changed (modern pass, Dec 2026)
+- **Palette:** white, black, grey, red and a little slate blue. Bodoni Moda for titles.
+- **Cover:** new minimal ink-and-watercolour mountains with two small walkers (`assets/hero.webp`, Seedream 5.5).
+- **Map:** clean line map on a dot grid, numbered stops on a dashed red route. Tap a city (map or card) to see its hotels, activities, food, travel and saved places.
+- **Cities:** each card has a picture (`assets/city-*.webp`) and hangs on a dashed line with numbered nodes; on the phone it becomes a vertical timeline.
+- **Planning:** the type icons sit on a dashed timeline.
+
+## What changed (landing pass, Dec 2026)
+- **One long page** again: cover, route (map, then the cities), Kalender, places, budget, to-dos. The section links in the top bar are only shortcuts (a small menu on the phone).
+- **Cover:** just CHINA in large Bodoni letters over the landscape, with dates and the route. No countdown.
+- **Kalender:** opens on Month. April shows only the trip weeks (12 Apr – 2 May) with bigger days; every entry has a line icon (flight, train, hotel, activity, restaurant).
+- **Planning:** one list by date with type icons, time and booking status, plus a filter (flights & trains, hotels, activities, restaurants).
+- **Up next** and the small numbers moved to the end, under the to-dos.
+
 A redesign of the dashboard (Status 1 = the root folder, also tagged `status-1` in git).
 
 - Open: `http://localhost:8427/status-2/` (preview server) or `status-2/index.html` directly.

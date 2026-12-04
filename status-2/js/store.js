@@ -10,12 +10,12 @@
 
   /* ---------- reference lists ---------- */
   const CATS = {
-    vuelos:      { label: 'vuelos',      icon: '✈️', color: '#063154', text: '#fff' },
-    hoteles:     { label: 'hoteles',     icon: '🏨', color: '#2B7574', text: '#fff' },
-    comida:      { label: 'comida',      icon: '🍜', color: '#861211', text: '#fff' },
-    actividades: { label: 'actividades', icon: '🎎', color: '#C9A227', text: '#0E2931' },
-    extras:      { label: 'extras',      icon: '✨', color: '#8D99AE', text: '#0E2931' },
-    colchon:     { label: 'colchón',     icon: '🛟', color: '#BCC5CC', text: '#0E2931' },
+    vuelos:      { label: 'vuelos',      icon: '✈️', color: '#2F4A63', text: '#fff' },
+    hoteles:     { label: 'hoteles',     icon: '🏨', color: '#7A8590', text: '#fff' },
+    comida:      { label: 'comida',      icon: '🍜', color: '#9E1B1B', text: '#fff' },
+    actividades: { label: 'actividades', icon: '🎎', color: '#16191D', text: '#fff' },
+    extras:      { label: 'extras',      icon: '✨', color: '#A9B1B8', text: '#0E2931' },
+    colchon:     { label: 'colchón',     icon: '🛟', color: '#CDD2D6', text: '#0E2931' },
   };
   const CAT_ORDER = ['vuelos', 'hoteles', 'comida', 'actividades', 'extras', 'colchon'];
 
@@ -36,7 +36,7 @@
     { name: 'Harbin',    zh: '哈尔滨', lon: 126.63, lat: 45.75 },
     { name: 'Lhasa',     zh: '拉萨', lon: 91.11, lat: 29.65 },
   ];
-  const CITY_COLORS = ['#861211', '#C9A227', '#2B7574', '#063154', '#2E7D5B', '#8D99AE', '#B54949', '#12484C'];
+  const CITY_COLORS = ['#9E1B1B', '#2F4A63', '#16191D', '#7A8590', '#C0392B', '#5A7A94', '#3F4750', '#A9B1B8'];
 
   const TRIP_START = '2027-04-16';
   const TRIP_DAYS = 15;
@@ -55,10 +55,10 @@
   /* ---------- sample data (clearly labelled) ---------- */
   function sample() {
     const cities = [
-      { id: 'c_bj', name: 'Beijing',  zh: '北京', lon: 116.40, lat: 39.90, color: '#861211', from: '2027-04-16', to: '2027-04-20', order: 1 },
-      { id: 'c_xa', name: "Xi'an",    zh: '西安', lon: 108.94, lat: 34.34, color: '#C9A227', from: '2027-04-20', to: '2027-04-23', order: 2 },
-      { id: 'c_cd', name: 'Chengdu',  zh: '成都', lon: 104.07, lat: 30.67, color: '#2B7574', from: '2027-04-23', to: '2027-04-26', order: 3 },
-      { id: 'c_sh', name: 'Shanghai', zh: '上海', lon: 121.47, lat: 31.23, color: '#063154', from: '2027-04-26', to: '2027-04-30', order: 4 },
+      { id: 'c_bj', name: 'Beijing',  zh: '北京', lon: 116.40, lat: 39.90, color: '#9E1B1B', from: '2027-04-16', to: '2027-04-20', order: 1 },
+      { id: 'c_xa', name: "Xi'an",    zh: '西安', lon: 108.94, lat: 34.34, color: '#2F4A63', from: '2027-04-20', to: '2027-04-23', order: 2 },
+      { id: 'c_cd', name: 'Chengdu',  zh: '成都', lon: 104.07, lat: 30.67, color: '#16191D', from: '2027-04-23', to: '2027-04-26', order: 3 },
+      { id: 'c_sh', name: 'Shanghai', zh: '上海', lon: 121.47, lat: 31.23, color: '#7A8590', from: '2027-04-26', to: '2027-04-30', order: 4 },
     ];
     const P = (o) => Object.assign({ id: uid('p'), desc: '', link: '', notes: '', price: 0, cur: 'EUR', per: 'pp',
       date: '', time: '', createdBy: 'AT', votes: { AT: null, NL: null }, img: '', thumb: '', eventId: '', costId: '' }, o);

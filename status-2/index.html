@@ -6,10 +6,10 @@
 <meta name="theme-color" content="#F6F1EA">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>China, together. · 16–30 April 2027 · Status 2</title>
+<title>China · 16–30 April 2027 · Status 2</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23861211'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='white' font-family='serif'%3E印%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Noto+Serif+SC:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Noto+Serif+SC:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -33,7 +33,10 @@
   <symbol id="i-left" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></symbol>
   <symbol id="i-right" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-geo" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
   <!-- categories -->
+  <symbol id="c-train" viewBox="0 0 24 24"><rect x="6" y="3.5" width="12" height="13" rx="3"/><path d="M6 10.5h12M9.5 13.5h.01M14.5 13.5h.01M8.5 16.5L6.5 20.5M15.5 16.5l2 4"/></symbol>
   <symbol id="c-vuelos" viewBox="0 0 24 24"><path d="M10.5 13.5L4 11l1.5-1.5 7 .5 4-4.2c.9-.9 2.4-.9 2.8-.4.5.5.5 1.9-.4 2.8l-4.2 4 .5 7L14 20.5l-2.5-6.5-3.2 3.1.3 2.4-1.3 1.3-1.5-3.1-3.1-1.5 1.3-1.3 2.4.3z"/></symbol>
   <symbol id="c-hoteles" viewBox="0 0 24 24"><path d="M3 18v-9M3 14h18v4M21 14v-2.5a2.5 2.5 0 0 0-2.5-2.5H11v5"/><circle cx="7" cy="11.5" r="1.8"/></symbol>
   <symbol id="c-comida" viewBox="0 0 24 24"><path d="M4 12h16a8 8 0 0 1-16 0zM9 20h6M14 4l-2 8M18.5 5l-4.5 7"/></symbol>
@@ -44,15 +47,11 @@
 
 <a class="skip" href="#kalender">Skip to Kalender</a>
 
-<!-- ===== APP SHELL: sidebar on laptops, top bar + tab bar on phones ===== -->
-<header class="shell">
-  <a class="brand" href="#home" aria-label="China, together. Home"><span class="brand-seal" aria-hidden="true">印</span><span class="brand-txt"><b>China, together.</b><span id="countdown">…</span></span></a>
-  <nav class="nav-links" aria-label="Sections">
-    <a href="#home"><svg class="ico"><use href="#i-home"/></svg><span>Home</span></a>
-    <a href="#kalender"><svg class="ico"><use href="#i-cal"/></svg><span>Kalender</span></a>
-    <a href="#places"><svg class="ico"><use href="#i-pin"/></svg><span>Places</span></a>
-    <a href="#budget"><svg class="ico"><use href="#i-wallet"/></svg><span>Budget</span></a>
-    <a href="#next"><svg class="ico"><use href="#i-check"/></svg><span>Next steps</span></a>
+<!-- ===== TOP BAR: brand + optional jump links (the page itself is one long scroll) ===== -->
+<header class="topbar" id="topbar">
+  <a class="brand" href="#top" aria-label="China, back to the top"><span class="brand-seal" aria-hidden="true">印</span><span class="brand-word">China</span></a>
+  <nav class="nav-links" id="navLinks" aria-label="Jump to">
+    <a href="#route">Route</a><a href="#kalender">Kalender</a><a href="#cities-sec">Cities</a><a href="#budget">Budget</a><a href="#places">Places</a><a href="#next">To-dos</a>
   </nav>
   <div class="tb-right">
     <span class="proto" id="syncStatus" title="Saved only in this browser on this device. Not shared with the other person yet.">This device only</span>
@@ -60,6 +59,7 @@
       <button type="button" role="radio" data-who="AT" class="who-btn at">AT</button>
       <button type="button" role="radio" data-who="NL" class="who-btn nl">NL</button>
     </div>
+    <button type="button" class="icon-btn jump-btn" id="jumpBtn" aria-controls="navLinks" aria-expanded="false" aria-label="Jump to a section"><svg class="ico"><use href="#i-menu"/></svg></button>
     <button type="button" class="icon-btn" id="dataMenuBtn" aria-haspopup="true" aria-expanded="false" aria-label="Data: export, import, reset"><svg class="ico"><use href="#i-more"/></svg></button>
     <div class="data-menu card" id="dataMenu" hidden>
       <button type="button" data-act="export">Export data (.json)</button>
@@ -69,42 +69,35 @@
   </div>
 </header>
 
-<nav class="tabbar" aria-label="Sections">
-  <a href="#home"><svg class="ico"><use href="#i-home"/></svg><span>Home</span></a>
-  <a href="#kalender"><svg class="ico"><use href="#i-cal"/></svg><span>Kalender</span></a>
-  <a href="#places"><svg class="ico"><use href="#i-pin"/></svg><span>Places</span></a>
-  <a href="#budget"><svg class="ico"><use href="#i-wallet"/></svg><span>Budget</span></a>
-  <a href="#next"><svg class="ico"><use href="#i-check"/></svg><span>Steps</span></a>
-</nav>
-
 <main id="app">
-<!-- ===== HOME ===== -->
-<section id="home" class="page">
-  <div class="hero">
-    <div class="art art-hero" data-asset="hero" aria-hidden="true"><svg viewBox="0 0 900 520" preserveAspectRatio="xMidYMax slice"><g filter="url(#wc)" opacity=".7">
-      <path d="M0 320 L80 200 L130 250 L200 130 L250 240 L300 200 L360 300 L430 210 L500 300 L600 280 L900 360 L900 520 L0 520Z" fill="#7FA8A4"/>
-      <path d="M0 400 L90 280 L140 320 L210 230 L270 330 L330 360 L420 320 L520 390 L900 430 L900 520 L0 520Z" fill="#12484C" opacity=".6"/></g></svg></div>
-    <div class="hero-in">
-      <div class="kicker">Unser Urlaub · 16–30 April 2027</div>
-      <h1 class="hero-title">China,<br><em>together.</em></h1>
-      <div class="hero-count"><b id="bigCount">–</b><span>days to go<br><span class="zh">中国 · 二〇二七</span></span></div>
-    </div>
+<!-- ===== COVER ===== -->
+<section id="top" class="cover">
+  <div class="art art-hero" data-asset="hero" aria-hidden="true"><svg viewBox="0 0 900 520" preserveAspectRatio="xMidYMax slice"><g filter="url(#wc)" opacity=".7">
+    <path d="M0 320 L80 200 L130 250 L200 130 L250 240 L300 200 L360 300 L430 210 L500 300 L600 280 L900 360 L900 520 L0 520Z" fill="#7FA8A4"/>
+    <path d="M0 400 L90 280 L140 320 L210 230 L270 330 L330 360 L420 320 L520 390 L900 430 L900 520 L0 520Z" fill="#12484C" opacity=".6"/></g></svg></div>
+  <canvas class="threads" id="threads" aria-hidden="true"></canvas>
+  <div class="cover-in">
+    <div class="cover-seal" aria-hidden="true">中国</div>
+    <h1 class="cover-word" aria-label="China"><span>C</span><span>H</span><span>I</span><span>N</span><span>A</span></h1>
+    <div class="cover-meta"><span>16 — 30 April 2027</span><i aria-hidden="true"></i><span>Alex &amp; Nico</span></div>
+    <div class="cover-route" id="coverRoute"></div>
   </div>
-  <div class="home-body">
-    <div class="card upnext" id="upNext"></div>
-    <div class="hero-stats" id="heroStats"></div>
-    <div class="card map-panel">
-      <div class="map-head">
-        <div><div class="kicker">Our route</div><div class="h3" id="mapTitle">4 cities · 15 days</div></div>
-        <button type="button" class="btn ghost sm" id="editRouteBtn">Edit route</button>
-      </div>
-      <div class="map-stage">
-        <div class="art art-mapwash" data-asset="map-wash" aria-hidden="true"><svg viewBox="0 0 400 300"></svg></div>
-        <svg id="map" class="map-svg" role="img" aria-label="Map of China with our route"></svg>
-        <div class="map-pop card" id="mapPop" hidden></div>
-      </div>
-      <div class="map-legend" id="mapLegend"></div>
+  <a class="cover-scroll" href="#route" aria-label="Scroll to the route"><span>Scroll</span><i aria-hidden="true"></i></a>
+</section>
+
+<!-- ===== ROUTE: map, then the cities ===== -->
+<section id="route" class="page">
+  <div class="page-head">
+    <div><div class="kicker">The route</div><h2 id="mapTitle">4 cities, 15 days</h2></div>
+    <button type="button" class="btn ghost" id="editRouteBtn">Edit route</button>
+  </div>
+  <div class="card map-panel">
+    <div class="map-stage">
+      <div class="art art-mapwash" data-asset="map-wash" aria-hidden="true"><svg viewBox="0 0 400 300"></svg></div>
+      <svg id="map" class="map-svg" role="img" aria-label="Map of China with our route"></svg>
+      <div class="map-pop card" id="mapPop" hidden></div>
     </div>
+    <div class="map-legend" id="mapLegend"></div>
   </div>
 </section>
 
@@ -119,8 +112,8 @@
     <div class="card cal-main">
       <div class="cal-toolbar">
         <div class="seg" role="tablist" aria-label="Calendar view">
-          <button type="button" role="tab" data-view="trip" class="on">Trip</button>
-          <button type="button" role="tab" data-view="month">Month</button>
+          <button type="button" role="tab" data-view="month" class="on">Month</button>
+          <button type="button" role="tab" data-view="trip">Trip</button>
           <button type="button" role="tab" data-view="week">Week</button>
           <button type="button" role="tab" data-view="day">Day</button>
         </div>
@@ -129,30 +122,26 @@
       <div id="calBody" class="cal-body"></div>
       <div class="cal-hint" id="calHint"></div>
     </div>
-    <aside class="card plan-panel" aria-label="Planning panel">
-      <div class="panel-title">Planning</div>
-      <div id="planLists"></div>
+  </div>
+  <div class="plan-grid">
+    <div class="card plan-panel" aria-label="Planning">
+      <div class="plan-head"><div><div class="kicker">Everything booked or planned</div><h3 class="h3">Planning</h3></div><div class="seg plan-seg" id="planSeg" role="tablist" aria-label="Show"></div></div>
+      <div id="planLists" class="plan-list"></div>
+    </div>
+    <aside class="card tray-card">
       <div class="tray-head"><span>To schedule</span> <span class="count" id="trayCount">0</span></div>
       <div id="tray" class="tray" data-drop="tray"></div>
     </aside>
   </div>
 </section>
 
-<!-- ===== FAVORITE PLACES ===== -->
-<section id="places" class="page">
-  <div class="band art" data-asset="wash-green" aria-hidden="true"><svg viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0 150 C200 90 380 130 560 100 S900 80 1200 120 L1200 300 L0 300Z" fill="#6FA585" opacity=".3" filter="url(#wc)"/></svg></div>
+<!-- ===== CITIES ===== -->
+<section id="cities-sec" class="page">
   <div class="page-head">
-    <div><div class="kicker">Vote · 1 = must do · 5 = skip</div><h2>Favorite places</h2></div>
-    <button type="button" class="btn" id="newPlaceBtn"><svg class="ico sm"><use href="#i-plus"/></svg>Place</button>
+    <div><div class="kicker">Where we sleep and wander</div><h2>The cities</h2></div>
   </div>
-  <div class="strip" id="strip"></div>
-  <div class="filters">
-    <select id="fCity" aria-label="City"></select>
-    <select id="fCat" aria-label="Category"></select>
-    <select id="fSort" aria-label="Sort"><option value="prio">By priority</option><option value="new">Newest first</option><option value="city">By city</option></select>
-    <label class="chk"><input type="checkbox" id="fMine"> Waiting for my vote</label>
-  </div>
-  <div id="cards" class="cards"></div>
+  <div class="cities" id="cities"></div>
+  <div class="card city-detail" id="cityDetail" hidden></div>
 </section>
 
 <!-- ===== BUDGET ===== -->
@@ -175,11 +164,28 @@
   </div>
 </section>
 
+<!-- ===== FAVORITE PLACES ===== -->
+<section id="places" class="page">
+  <div class="band art" data-asset="wash-green" aria-hidden="true"><svg viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0 150 C200 90 380 130 560 100 S900 80 1200 120 L1200 300 L0 300Z" fill="#6FA585" opacity=".3" filter="url(#wc)"/></svg></div>
+  <div class="page-head">
+    <div><div class="kicker">Vote · 1 = must do · 5 = skip</div><h2>Favorite places</h2></div>
+    <button type="button" class="btn" id="newPlaceBtn"><svg class="ico sm"><use href="#i-plus"/></svg>Place</button>
+  </div>
+  <div class="strip" id="strip"></div>
+  <div class="filters">
+    <select id="fCity" aria-label="City"></select>
+    <select id="fCat" aria-label="Category"></select>
+    <select id="fSort" aria-label="Sort"><option value="prio">By priority</option><option value="new">Newest first</option><option value="city">By city</option></select>
+    <label class="chk"><input type="checkbox" id="fMine"> Waiting for my vote</label>
+  </div>
+  <div id="cards" class="cards"></div>
+</section>
+
 <!-- ===== NEXT STEPS ===== -->
 <section id="next" class="page">
   <div class="band art" data-asset="wash-teal" aria-hidden="true"><svg viewBox="0 0 1200 300"></svg></div>
   <div class="page-head">
-    <div><div class="kicker">Who does what</div><h2>Next steps</h2></div>
+    <div><div class="kicker">Who does what</div><h2>To-dos</h2></div>
     <div class="progress" id="progress"></div>
   </div>
   <div class="card next-panel">
@@ -194,6 +200,7 @@
     <div id="nextList" class="next-list"></div>
     <form id="nextAdd" class="next-add" autocomplete="off"></form>
   </div>
+  <div class="next-extra"><div class="card upnext" id="upNext"></div><div class="hero-stats" id="heroStats"></div></div>
   <footer class="foot"><span class="zh">一路平安</span><span>Alex <b class="c-at">AT</b> &amp; Nico <b>NL</b> · Signed in, the plan is shared between you two; otherwise it stays on this device.</span></footer>
 </section>
 </main>
@@ -206,6 +213,7 @@
 <script src="js/china.js"></script>
 <script src="js/merge.js"></script>
 <script src="js/app.js"></script>
+<script src="js/motion.js"></script>
 <script type="module" src="js/sync.js"></script>
 </body>
 </html>

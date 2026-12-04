@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desktop + phone · side by side</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; overflow: hidden; }
+  body { background: #E4E0DA; font: 12px/1.4 Inter, system-ui, sans-serif; color: #0E2931; display: grid; grid-template-rows: auto 1fr; }
+  header { display: flex; gap: 14px; align-items: center; padding: 8px 14px; }
+  header b { font-weight: 600; }
+  header a { color: #2B7574; }
+  .stage { display: flex; gap: 20px; padding: 0 14px 14px; min-height: 0; align-items: flex-start; justify-content: center; }
+  .dev { display: grid; gap: 6px; justify-items: center; }
+  .dev span { color: rgba(14, 41, 49, .6); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: 10.5px; }
+  .frame { overflow: hidden; background: #fff; box-shadow: 0 10px 30px rgba(14, 41, 49, .18); }
+  .desk .frame { border-radius: 10px; }
+  .phone .frame { border-radius: 30px; border: 8px solid #111; }
+  iframe { border: 0; display: block; transform-origin: 0 0; }
+</style>
+</head>
+<body>
+<header><b>Desktop + phone</b><span id="src"></span><a id="open" target="_blank">open alone ↗</a></header>
+<div class="stage">
+  <div class="dev desk"><span>Desktop · 1440 × 900</span><div class="frame" id="fd"><iframe id="d" width="1440" height="900" title="Desktop"></iframe></div></div>
+  <div class="dev phone"><span>Phone · 390 × 844</span><div class="frame" id="fp"><iframe id="p" width="390" height="844" title="Phone"></iframe></div></div>
+</div>
+<script>
+  const src = new URLSearchParams(location.search).get('src') || 'status-2/';
+  document.getElementById('src').textContent = src;
+  document.getElementById('open').href = src;
+  d.src = src; p.src = src;
+  function fit() {
+    const H = innerHeight - 70, W = innerWidth - 28 - 20;
+    const stack = innerWidth < 900; // narrow pane: desktop on top, phone underneath
+    document.querySelector('.stage').style.flexDirection = stack ? 'column' : 'row';
+    document.querySelector('.stage').style.alignItems = stack ? 'center' : 'flex-start';
+    let ps, ds;
+    if (stack) { ds = (W + 20) / 1440; ps = Math.min(1, (H - 900 * ds - 40) / 860); }
+    else { ps = Math.min(1, H / 860, (W * 0.3) / 406); ds = Math.min((W - 406 * ps) / 1440, H / 900); }
+    [[d, fd, 1440, 900, ds], [p, fp, 390, 844, ps]].forEach(([f, box, w, h, s]) => {
+      f.style.transform = `scale(${s})`;
+      box.style.width = w * s + (box === fp ? 16 : 0) + 'px'; box.style.height = h * s + (box === fp ? 16 : 0) + 'px';
+    });
+  }
+  addEventListener('resize', fit); fit();
+</script>
+</body>
+</html>
