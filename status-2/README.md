@@ -6,7 +6,14 @@ A redesign of the dashboard (Status 1 = the root folder, also tagged `status-1` 
 - Has its own saved data (`china2027.s2.*` keys), so changes here never touch Status 1's plan.
 - Shared sync is off here (empty `js/config.js`).
 
-## What changed
+## What changed (bold pass)
+- **An app, not a long page:** one section per screen (Home, Kalender, Places, Budget, Steps), sidebar on a laptop, tab bar on the phone, the URL remembers the screen (`#places` …).
+- **New look:** paper cards instead of glass, Instrument Serif display type, a painted watercolour band at the top of every screen, a full-bleed landscape hero with a big countdown on Home.
+- **Line icons** instead of emoji for the budget categories.
+- **Place cards:** picture first, Match stamp on the picture, votes in their own row at the bottom (the other person's vote first, yours with the picker).
+- **Budget:** one big "left to spend" number and one stacked bar; the rings are gone.
+
+## What changed (first pass)
 - **Phone first:** bottom tab bar (Home · Kalender · Places · Budget · Steps), 40–44px touch targets, edit forms open as a bottom sheet, 16px inputs so iOS never zooms, nothing scrolls sideways.
 - **Kalender:** four views.
   - **Trip:** 15 columns on a laptop, a day-by-day list on the phone.

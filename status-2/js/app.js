@@ -4,6 +4,7 @@
 (function () {
   const S = window.store;
   const { CATS, CAT_ORDER } = S;
+  Object.keys(CATS).forEach((k) => { CATS[k].icon = `<svg class="ci" aria-hidden="true" style="color:${CATS[k].color === '#BCC5CC' ? '#8D99AE' : CATS[k].color}"><use href="#c-${k}"/></svg>`; });
   const D = () => S.data;
   const $ = (sel, el = document) => el.querySelector(sel);
   const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
@@ -82,6 +83,7 @@
     const [y, m, d] = parts(S.TRIP_START);
     const days = Math.round((Date.UTC(y, m - 1, d) - today) / 86400000);
     $('#countdown').textContent = days > 0 ? `${days} days to go` : days === 0 ? 'today! 一路平安' : 'trip done ✓';
+    $('#bigCount').textContent = Math.max(0, days);
     $$('.who-btn').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.who === S.who)));
   }
   $$('.who-btn').forEach((b) => b.addEventListener('click', () => { S.who = b.dataset.who; toast(`Hi ${b.dataset.who === 'AT' ? 'Alex' : 'Nico'}, you can now change your ${b.dataset.who} votes.`); }));
@@ -105,14 +107,26 @@
     try { S.importJSON(await f.text()); toast('Plan imported'); } catch (err) { toast('Could not read that file: ' + err.message); }
     e.target.value = ''; dm.hidden = true;
   });
-  // nav: active section in the top bar and the phone tab bar
-  const secObs = new IntersectionObserver((ents) => ents.forEach((en) => {
-    if (en.isIntersecting) $$('.nav-links a, .tabbar a').forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id));
-  }), { rootMargin: '-40% 0px -55% 0px' });
-  $$('main > section').forEach((s) => secObs.observe(s));
-  // calm reveal on scroll (once)
-  const revObs = new IntersectionObserver((ents) => ents.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); revObs.unobserve(en.target); } }), { threshold: .12 });
-  $$('.reveal').forEach((el) => revObs.observe(el));
+  // app shell: one section per screen, chosen by the URL hash (#home, #kalender, …)
+  const PAGES = ['home', 'kalender', 'places', 'budget', 'next'];
+  function showPage(id, keepScroll) {
+    if (!PAGES.includes(id)) id = 'home';
+    $$('.page').forEach((sec) => sec.classList.toggle('active', sec.id === id));
+    $$('.nav-links a, .tabbar a').forEach((a) => {
+      const on = a.getAttribute('href') === '#' + id;
+      a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+    });
+    document.body.dataset.page = id;
+    if (!keepScroll) window.scrollTo({ top: 0, behavior: 'instant' });
+    if (id === 'kalender') renderCal(); // week view sizes itself to the screen
+  }
+  window.addEventListener('hashchange', () => showPage(location.hash.slice(1)));
+  document.addEventListener('click', (e) => { // skip link + same-page links: hash may not change
+    const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    const id = a.getAttribute('href').slice(1);
+    if (PAGES.includes(id) && location.hash.slice(1) === id) { e.preventDefault(); showPage(id); }
+  });
+  const go = (id) => { if (location.hash.slice(1) === id) showPage(id); else location.hash = id; };
 
   /* =============================================================
      HOME: hero stats + map
@@ -144,7 +158,7 @@
     ].join('');
     $('#upNext').innerHTML = `<div class="kicker">For ${me === 'AT' ? 'Alex' : 'Nico'}</div><h3>Up next</h3><div class="un-list">${rows || '<div class="tray-empty">All clear. Enjoy the planning.</div>'}</div>`;
   }
-  $('#upNext').addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) $(b.dataset.go).scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); });
+  $('#upNext').addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go.slice(1)); });
 
   function renderMap() {
     const M = window.chinaMap, d = D();
@@ -272,7 +286,7 @@
   $$('.cal-toolbar .seg button').forEach((b) => b.addEventListener('click', () => { cal.view = b.dataset.view; syncSeg(); renderCal(); }));
   $('#addEventBtn').addEventListener('click', () => editEvent(null, cal.view === 'day' ? DATES[cal.day] : cal.view === 'month' && inTrip(cal.sel) ? cal.sel : ''));
   function syncSeg() { $$('.cal-toolbar .seg button').forEach((x) => x.classList.toggle('on', x.dataset.view === cal.view)); }
-  function openDay(iso) { const i = DATES.indexOf(iso); if (i < 0) return; cal.view = 'day'; cal.day = i; syncSeg(); renderCal(); $('#kalender').scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' }); }
+  function openDay(iso) { const i = DATES.indexOf(iso); if (i < 0) return; cal.view = 'day'; cal.day = i; syncSeg(); renderCal(); window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }); }
 
   function evColor(e) { return CATS[e.cat]?.color || '#8D99AE'; }
   const isStay = (e) => e.endDate && e.endDate > e.date;
@@ -566,7 +580,7 @@
   function placeholderImg(cat) {
     const c = CATS[cat]?.color || '#8D99AE';
     return `<svg viewBox="0 0 84 84" aria-hidden="true"><rect width="84" height="84" fill="#EDF2F4"/><g filter="url(#wc)"><circle cx="38" cy="44" r="26" fill="${c}" opacity=".28"/><circle cx="52" cy="36" r="18" fill="#2B7574" opacity=".18"/></g>
-      <path d="M0 66 L20 46 L32 56 L48 38 L62 52 L84 40 L84 84 L0 84Z" fill="#12484C" opacity=".22"/><text x="42" y="50" font-size="24" text-anchor="middle">${CATS[cat]?.icon || '📍'}</text></svg>`;
+      <path d="M0 66 L20 46 L32 56 L48 38 L62 52 L84 40 L84 84 L0 84Z" fill="#12484C" opacity=".22"/><use href="#c-${cat}" x="30" y="28" width="24" height="24" fill="none" stroke="#12484C" stroke-width="1.6"/></svg>`;
   }
   function placeImg(p) {
     if (p.img) return `<img src="${esc(p.img)}" alt="">`;
@@ -589,24 +603,26 @@
     if (pf.sort === 'city') list.sort((a, b) => (S.city(a.city)?.order || 99) - (S.city(b.city)?.order || 99));
     const vote = (p, who) => {
       const v = p.votes[who], mine = who === me;
-      return `<div class="vote ${who}"><div class="who-l">${who}</div><div class="val">${v ?? '–'}</div>
-        ${mine ? `<div class="picker" role="group" aria-label="Your vote for ${esc(p.title)}">${[1, 2, 3, 4, 5].map((n) => `<button type="button" data-vote="${p.id}" data-v="${n}" aria-pressed="${v === n}" aria-label="${n}">${n}</button>`).join('')}<button type="button" data-vote="${p.id}" data-v="" aria-pressed="${v == null}" aria-label="undecided" title="undecided">?</button></div>`
-          : `<div class="lock">${who === 'AT' ? 'Alex' : 'Nico'}’s vote</div>`}</div>`;
+      return `<div class="vote ${who} ${mine ? 'mine' : ''}"><span class="who-l">${who}</span><span class="val">${v ?? '–'}</span>
+        ${mine ? `<span class="picker" role="group" aria-label="Your vote for ${esc(p.title)}">${[1, 2, 3, 4, 5].map((n) => `<button type="button" data-vote="${p.id}" data-v="${n}" aria-pressed="${v === n}" aria-label="${n}">${n}</button>`).join('')}<button type="button" data-vote="${p.id}" data-v="" aria-pressed="${v == null}" aria-label="undecided" title="undecided">?</button></span>`
+          : `<span class="lock">${v == null ? 'not voted yet' : who === 'AT' ? 'Alex voted' : 'Nico voted'}</span>`}</div>`;
     };
     $('#cards').innerHTML = list.map((p) => {
       const s = S.voteState(p), M = s.k === 'match';
       const ev = p.eventId && d.events.find((e) => e.id === p.eventId);
-      const priceTxt = Number(p.price) > 0 ? `${p.cur === 'CNY' ? '¥' : '€'}${p.price} ${p.per === 'pp' ? 'pp' : 'both'}` : 'free / not set';
+      const priceTxt = Number(p.price) > 0 ? `${p.cur === 'CNY' ? '¥' : '€'}${p.price} ${p.per === 'pp' ? 'pp' : 'for both'}` : 'Free / no price';
+      const order = me === 'AT' ? ['NL', 'AT'] : ['AT', 'NL']; // the other person's vote first, yours (with the picker) last
       return `<article class="ticket ${s.k} ${justMatched === p.id && !reduced ? 'just-matched' : ''}" data-id="${p.id}" aria-label="${esc(p.title)}, ${s.label}">
-        <div class="t-main"><div class="t-img">${placeImg(p)}</div>
-          <div class="t-body"><div class="t-title">${esc(p.title)}</div>
-            <div class="t-meta"><span class="dot" style="background:${M ? '#fff' : CATS[p.cat].color};width:8px;height:8px"></span>${CATS[p.cat].icon} ${CATS[p.cat].label} · <span style="color:${M ? '#fff' : cityColor(p.city)};font-weight:600">${esc(cityName(p.city) || 'no city')}</span> · by ${p.createdBy}</div>
-            <div class="t-desc">${esc(p.desc)}</div>
-            <div class="t-foot"><span class="price">${priceTxt}</span>${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">Link ↗</a>` : ''}
-              ${ev ? `<span>📅 ${ev.date ? fmtD(ev.date) + (ev.start ? ' ' + ev.start : '') : 'to schedule'}</span>` : ''}${ev?.noLongerMatch ? '<span class="nlm-tag">no longer a match</span>' : ''}
-              <span class="t-actions">${ev ? '' : `<button type="button" data-sched="${p.id}">+ Kalender</button>`}<button type="button" data-editp="${p.id}" aria-label="Edit ${esc(p.title)}">Edit</button><button type="button" data-delp="${p.id}" aria-label="Delete ${esc(p.title)}">×</button></span></div></div></div>
-        <div class="t-stub">${vote(p, 'AT')}${vote(p, 'NL')}<div class="badge">${M ? '<span class="seal">印 Match</span>' : s.label}</div></div></article>`;
-    }).join('') + (list.length ? '' : '<div class="empty glass">No places match these filters.</div>');
+        <div class="t-img">${placeImg(p)}<span class="t-cat">${CATS[p.cat].icon}${CATS[p.cat].label}</span>${M ? '<span class="seal">印 Match</span>' : `<span class="t-state">${s.label}</span>`}</div>
+        <div class="t-body">
+          <div class="t-meta"><span style="color:${cityColor(p.city)}">${esc(cityName(p.city) || 'No city')}</span><span>${priceTxt}</span></div>
+          <h3 class="t-title">${esc(p.title)}</h3>
+          <p class="t-desc">${esc(p.desc)}</p>
+          <div class="t-foot">${ev ? `<span class="t-when"><svg class="ico sm"><use href="#i-cal"/></svg>${ev.date ? fmtD(ev.date) + (ev.start ? ' · ' + ev.start : '') : 'To schedule'}</span>` : ''}${ev?.noLongerMatch ? '<span class="nlm-tag">no longer a match</span>' : ''}${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">Link ↗</a>` : ''}
+            <span class="t-actions">${ev ? '' : `<button type="button" data-sched="${p.id}">+ Kalender</button>`}<button type="button" data-editp="${p.id}" aria-label="Edit ${esc(p.title)}">Edit</button><button type="button" data-delp="${p.id}" aria-label="Delete ${esc(p.title)}">×</button></span></div>
+        </div>
+        <div class="t-votes">${vote(p, order[0])}${vote(p, order[1])}</div></article>`;
+    }).join('') + (list.length ? '' : '<div class="empty">No places match these filters.</div>');
   }
   $('#newPlaceBtn').addEventListener('click', () => editPlace(null));
   $('#cards').addEventListener('click', async (e) => {
@@ -684,10 +700,11 @@
   function renderBudget() {
     const d = D(), b = S.budgetSummary();
     const est = b.rows.reduce((s, r) => s + r.est, 0);
-    $('#totals').innerHTML = `
-      <div class="card"><div><div class="lab">Remaining ${exampleTag()}</div><div class="big" style="color:${b.remaining < 0 ? 'var(--red)' : 'var(--deep)'}">${eur(b.remaining)}</div></div><div class="lab">of ${eur(b.total)}</div></div>
-      <div class="card"><div class="lab">Used</div><div class="big" style="color:var(--teal)">${eur(b.used)}</div><div class="lab">committed + paid</div></div>
-      <div class="card"><div class="lab">Estimates</div><div class="big" style="color:var(--tealgrey)">${eur(est)}</div><div class="lab">not counted yet</div></div>`;
+    const pct = (v) => Math.max(0, v / Math.max(1, b.total) * 100);
+    $('#totals').innerHTML = `<div class="b-hero">
+        <div><div class="lab">Left to spend ${exampleTag()}</div><div class="big" style="color:${b.remaining < 0 ? 'var(--red)' : 'var(--ink)'}">${eur(b.remaining)}</div><div class="lab">of ${eur(b.total)} for both of us</div></div>
+        <div class="b-mini"><div><b>${eur(b.used)}</b><span>used (committed + paid)</span></div><div><b>${eur(est)}</b><span>estimates, not counted yet</span></div></div></div>
+      <div class="stack" role="img" aria-label="${eur(b.used)} used of ${eur(b.total)}">${b.rows.filter((r) => r.used > 0).map((r) => `<i style="width:${pct(r.used)}%;background:${CATS[r.k].color}" title="${CATS[r.k].label}: ${eur(r.used)}"></i>`).join('')}<i class="est" style="width:${pct(est)}%"></i></div>`;
     const max = Math.max(1, ...b.rows.map((r) => Math.max(r.alloc, r.used + r.est)));
     $('#bars').innerHTML = b.rows.map((r) => {
       const C = CATS[r.k], over = r.alloc > 0 && r.used > r.alloc;
@@ -700,7 +717,7 @@
     }).join('');
     const linkName = (c) => {
       const p = c.placeId && d.places.find((x) => x.id === c.placeId), e = c.eventId && d.events.find((x) => x.id === c.eventId);
-      return [p ? '📍 ' + p.title : '', e ? '📅 ' + (e.date ? fmtD(e.date) : 'to schedule') : ''].filter(Boolean).join(' · ') || 'not linked';
+      return [p ? p.title : '', e ? (e.date ? fmtD(e.date) : 'to schedule') : ''].filter(Boolean).join(' · ') || 'not linked';
     };
     $('#costList').innerHTML = d.costs.map((c) => `<div class="cost" style="--c:${CATS[c.cat].color}">
       <div class="lbl"><b>${esc(c.label)}</b><small>${CATS[c.cat].icon} ${CATS[c.cat].label} · ${esc(linkName(c))}</small></div>
@@ -712,7 +729,7 @@
     $('#rateVal').onchange = (e) => { const v = Number(e.target.value); if (v > 0) { d.budget.rate.cnyPerEur = v; S.commit(); } };
     $('#rateDate').onchange = (e) => { d.budget.rate.date = e.target.value; S.commit(); };
     const R = 36, L = 2 * Math.PI * R;
-    $('#rings').innerHTML = b.rows.map((r) => {
+    if ($('#rings')) $('#rings').innerHTML = b.rows.map((r) => {
       const C = CATS[r.k];
       if (!r.alloc) return `<div class="glass ring"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="${R}" fill="none" stroke="rgba(14,41,49,.15)" stroke-width="9" stroke-dasharray="4 6"/><text x="48" y="52" text-anchor="middle" font-size="11" fill="#0E2931" opacity=".6">not set up</text></svg><div class="rname">${C.icon} ${C.label}</div><div class="rleft">no allocation</div></div>`;
       const pct = r.used / r.alloc, over = pct > 1, col = over ? '#B54949' : C.color;
@@ -847,5 +864,6 @@
   }
   S.on(renderAll);
   renderAll();
+  showPage(location.hash.slice(1), true);
   probeAssets().then(() => { applyArtLayers(); renderPlaces(); });
 })();
