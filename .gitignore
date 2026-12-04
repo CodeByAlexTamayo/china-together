@@ -10,3 +10,6 @@ interface visualization/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Local copy of installed design skills (third-party)
+skills-snapshot/

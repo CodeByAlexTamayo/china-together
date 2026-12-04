@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F8F2EC">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>China, together. · 16–30 April 2027 · Status 2</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23861211'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='white' font-family='serif'%3E印%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&family=Noto+Serif+SC:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- SVG defs shared by placeholders + line icons -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="wc" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="3" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="18"/>
+      <feGaussianBlur stdDeviation="2.2"/>
+    </filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="6"/></filter>
+    <linearGradient id="gMt1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B7574"/><stop offset="1" stop-color="#2B7574" stop-opacity="0"/></linearGradient>
+    <linearGradient id="gMt2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12484C"/><stop offset="1" stop-color="#7FA8A4" stop-opacity="0"/></linearGradient>
+    <linearGradient id="gMt3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5E8FA0"/><stop offset="1" stop-color="#A9C3CC" stop-opacity="0"/></linearGradient>
+  </defs>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6-5.6-6-10.5a6 6 0 0 1 12 0C18 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="13" rx="2"/><path d="M16 12.5h4.5M3.5 9.5h17"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol>
+</svg>
+
+<a class="skip" href="#kalender">Skip to Kalender</a>
+
+<!-- ===== TOP BAR (one bar: brand · sections · who) ===== -->
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#home" aria-label="China, together. Home"><span class="brand-seal" aria-hidden="true">印</span><span class="brand-txt"><b>China 2027</b><span id="countdown">…</span></span></a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#home">Home</a><a href="#kalender">Kalender</a><a href="#places">Places</a><a href="#budget">Budget</a><a href="#next">Next steps</a>
+    </nav>
+    <div class="tb-right">
+      <span class="proto" id="syncStatus" title="Saved only in this browser on this device. Not shared with the other person yet.">This device only</span>
+      <div class="who" role="radiogroup" aria-label="Who are you?">
+        <button type="button" role="radio" data-who="AT" class="who-btn at">AT</button>
+        <button type="button" role="radio" data-who="NL" class="who-btn nl">NL</button>
+      </div>
+      <button type="button" class="icon-btn" id="dataMenuBtn" aria-haspopup="true" aria-expanded="false" aria-label="Data: export, import, reset"><svg class="ico"><use href="#i-more"/></svg></button>
+      <div class="data-menu card" id="dataMenu" hidden>
+        <button type="button" data-act="export">Export data (.json)</button>
+        <label class="as-btn">Import data… <input type="file" accept="application/json" id="importFile" hidden></label>
+        <button type="button" data-act="reset">Reset to sample data</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- phone: thumb-reach tab bar -->
+<nav class="tabbar" aria-label="Sections">
+  <a href="#home"><svg class="ico"><use href="#i-home"/></svg><span>Home</span></a>
+  <a href="#kalender"><svg class="ico"><use href="#i-cal"/></svg><span>Kalender</span></a>
+  <a href="#places"><svg class="ico"><use href="#i-pin"/></svg><span>Places</span></a>
+  <a href="#budget"><svg class="ico"><use href="#i-wallet"/></svg><span>Budget</span></a>
+  <a href="#next"><svg class="ico"><use href="#i-check"/></svg><span>Steps</span></a>
+</nav>
+
+<main>
+<!-- ===== HOME ===== -->
+<section id="home" class="sec sec-home">
+  <div class="art art-hero" data-asset="hero" aria-hidden="true">
+    <svg viewBox="0 0 900 520" preserveAspectRatio="xMidYMax slice">
+      <g filter="url(#wc)">
+        <path d="M0 260 L60 150 L110 190 L170 70 L230 180 L280 140 L340 230 L420 120 L480 210 L560 160 L640 260 L900 300 L900 520 L0 520Z" fill="url(#gMt3)" opacity=".45"/>
+        <path d="M0 320 L80 200 L130 250 L200 130 L250 240 L300 200 L360 300 L430 210 L500 300 L600 280 L900 360 L900 520 L0 520Z" fill="url(#gMt1)" opacity=".55"/>
+        <path d="M0 400 L90 280 L140 320 L210 230 L270 330 L330 360 L420 320 L520 390 L900 430 L900 520 L0 520Z" fill="url(#gMt2)" opacity=".7"/>
+      </g>
+    </svg>
+  </div>
+  <div class="wrap home-grid">
+    <div class="hero-copy reveal">
+      <div class="kicker">Unser Urlaub · 16–30 April 2027</div>
+      <h1 class="hero-title">China, together.</h1>
+      <div class="zh hero-zh">中国 · 二〇二七</div>
+      <div class="hero-stats" id="heroStats"></div>
+    </div>
+    <div class="home-side">
+      <div class="card upnext reveal" id="upNext"></div>
+      <div class="card map-panel reveal">
+        <div class="map-head">
+          <div><div class="kicker">Our route</div><div class="serif map-title" id="mapTitle">4 cities · 15 days</div></div>
+          <button type="button" class="btn ghost sm" id="editRouteBtn">Edit route</button>
+        </div>
+        <div class="map-stage">
+          <div class="art art-mapwash" data-asset="map-wash" aria-hidden="true">
+            <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><g filter="url(#wc)" opacity=".5">
+              <ellipse cx="200" cy="150" rx="170" ry="110" fill="#9FC3BE"/><ellipse cx="240" cy="170" rx="90" ry="70" fill="#E6C9A0" opacity=".6"/></g></svg>
+          </div>
+          <svg id="map" class="map-svg" role="img" aria-label="Map of China with our route"></svg>
+          <div class="map-pop card" id="mapPop" hidden></div>
+        </div>
+        <div class="map-legend" id="mapLegend"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== KALENDER ===== -->
+<section id="kalender" class="sec sec-cal">
+  <div class="art art-stroke" data-asset="stroke-blue" aria-hidden="true">
+    <svg viewBox="0 0 1200 500" preserveAspectRatio="none"><path d="M-50 430 C250 380 380 260 620 230 S1000 120 1260 40" stroke="#9DBBD0" stroke-width="140" fill="none" stroke-linecap="round" opacity=".45" filter="url(#wc)"/></svg>
+  </div>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="kicker">China time (UTC+8)</div><h2>Kalender</h2></div>
+      <button type="button" class="btn" id="addEventBtn"><svg class="ico sm"><use href="#i-plus"/></svg>Event</button>
+    </div>
+    <div class="cal-grid">
+      <div class="card cal-main">
+        <div class="cal-toolbar">
+          <div class="seg" role="tablist" aria-label="Calendar view">
+            <button type="button" role="tab" data-view="trip" class="on">Trip</button>
+            <button type="button" role="tab" data-view="month">Month</button>
+            <button type="button" role="tab" data-view="week">Week</button>
+            <button type="button" role="tab" data-view="day">Day</button>
+          </div>
+          <div class="cal-nav" id="calNav"></div>
+        </div>
+        <div id="calBody" class="cal-body"></div>
+        <div class="cal-hint" id="calHint"></div>
+      </div>
+      <aside class="card plan-panel" aria-label="Planning panel">
+        <div class="panel-title">Planning</div>
+        <div id="planLists"></div>
+        <div class="tray-head"><span>To schedule</span> <span class="count" id="trayCount">0</span></div>
+        <div id="tray" class="tray" data-drop="tray"></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAVORITE PLACES ===== -->
+<section id="places" class="sec sec-places">
+  <div class="art art-green" data-asset="wash-green" aria-hidden="true">
+    <svg viewBox="0 0 1200 600" preserveAspectRatio="none"><g filter="url(#wc)">
+      <path d="M0 300 C200 180 380 260 560 200 S900 160 1200 240 L1200 600 L0 600Z" fill="#6FA585" opacity=".3"/></g></svg>
+  </div>
+  <div class="art art-dragon" data-asset="dragon" aria-hidden="true"><svg viewBox="0 0 600 800"></svg></div>
+  <div class="wrap places-wrap">
+    <div class="sec-head reveal">
+      <div><div class="kicker">1 = must do · 5 = skip</div><h2>Favorite places</h2></div>
+      <button type="button" class="btn" id="newPlaceBtn"><svg class="ico sm"><use href="#i-plus"/></svg>Place</button>
+    </div>
+    <div class="strip" id="strip"></div>
+    <div class="filters">
+      <label><span class="vh">City</span><select id="fCity" aria-label="City"></select></label>
+      <label><span class="vh">Category</span><select id="fCat" aria-label="Category"></select></label>
+      <label><span class="vh">Sort</span><select id="fSort" aria-label="Sort"><option value="prio">By priority</option><option value="new">Newest first</option><option value="city">By city</option></select></label>
+      <label class="chk"><input type="checkbox" id="fMine"> Waiting for my vote</label>
+    </div>
+    <div id="cards" class="cards"></div>
+  </div>
+</section>
+
+<!-- ===== BUDGET ===== -->
+<section id="budget" class="sec sec-budget">
+  <div class="art art-lines" data-asset="budget-lines" aria-hidden="true"><svg viewBox="0 0 1200 600"></svg></div>
+  <div class="wrap budget-wrap">
+    <div class="sec-head reveal">
+      <div><div class="kicker">EUR · both of us</div><h2>Budget</h2></div>
+      <button type="button" class="btn" id="addCostBtn"><svg class="ico sm"><use href="#i-plus"/></svg>Cost</button>
+    </div>
+    <div class="totals" id="totals"></div>
+    <div class="budget-grid">
+      <div class="card b-bars"><div class="panel-title row-between"><span>Allocation vs used</span><span class="btns"><button type="button" class="btn ghost sm" id="allocBtn">Edit</button><button type="button" class="btn ghost sm" id="transferBtn">From colchón</button></span></div><div id="bars"></div>
+        <div class="legend-mini"><span><i class="sw used"></i>used (committed + paid)</span><span><i class="sw est"></i>estimate</span><span><i class="sw alloc"></i>allocation</span></div>
+      </div>
+      <div class="card b-costs">
+        <div class="panel-title">Costs</div>
+        <div id="costList" class="cost-list"></div>
+        <div class="rate" id="rate"></div>
+      </div>
+    </div>
+    <div id="rings" class="rings"></div>
+  </div>
+</section>
+
+<!-- ===== NEXT STEPS ===== -->
+<section id="next" class="sec sec-next">
+  <div class="art art-teal" data-asset="wash-teal" aria-hidden="true"><svg viewBox="0 0 1200 600" preserveAspectRatio="none"></svg></div>
+  <div class="wrap next-wrap">
+    <div class="sec-head reveal">
+      <div><div class="kicker">Who does what</div><h2>Next steps</h2></div>
+      <div class="progress" id="progress"></div>
+    </div>
+    <div class="card next-panel">
+      <div class="next-head">
+        <div class="seg" role="tablist" aria-label="Lists">
+          <button type="button" role="tab" data-tab="todos" class="on">To-do</button>
+          <button type="button" role="tab" data-tab="packing">Packing</button>
+          <button type="button" role="tab" data-tab="links">Links</button>
+        </div>
+        <div class="next-filters" id="nextFilters"></div>
+      </div>
+      <div id="nextList" class="next-list"></div>
+      <form id="nextAdd" class="next-add" autocomplete="off"></form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span class="zh">一路平安</span>
+    <span>Alex <b class="c-at">AT</b> &amp; Nico <b>NL</b> · Signed in, the plan is shared between you two; otherwise it stays on this device.</span>
+  </div>
+</footer>
+
+<dialog id="modal" class="modal"><form method="dialog" id="modalForm" class="modal-form"></form></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="js/config.js"></script>
+<script src="js/store.js"></script>
+<script src="js/china.js"></script>
+<script src="js/merge.js"></script>
+<script src="js/app.js"></script>
+<script type="module" src="js/sync.js"></script>
+</body>
+</html>
