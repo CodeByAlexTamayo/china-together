@@ -119,6 +119,8 @@ main { min-height: 100vh; }
 #budget > .band { opacity: .35; }
 #budget > .band > img { object-fit: contain; object-position: right top; }
 #next > .band { opacity: .45; }
+/* the old watercolour washes behind section titles clash with the clean paper look: all sections share the plain kicker + title */
+.page > .band { display: none; }
 
 /* ===== COVER: just the word ===== */
 .cover { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; background: linear-gradient(180deg, #F4F4F2, #E6E8EA); }
@@ -417,6 +419,27 @@ main { min-height: 100vh; }
 @keyframes stamp { 0% { transform: rotate(-6deg) scale(2.2); opacity: 0; } 60% { transform: rotate(-6deg) scale(.92); opacity: 1; } 100% { transform: rotate(-6deg) scale(1); } }
 .ticket.just-matched { animation: brush .6s var(--ease); }
 .ticket.just-matched .seal { animation: stamp .5s .4s both var(--ease); }
+/* places speak the same language as the city cards: full photo cover, centred uppercase name,
+   frosted chips, red ring for a Match, no ticket notches */
+.ticket { border: 0; }
+.t-img { aspect-ratio: 4 / 4.3; background: #2A3036; }
+.t-img img, .t-img > svg { transition: transform 1.2s var(--ease); }
+@media (hover: hover) { .ticket:hover .t-img img { transform: scale(1.05); } }
+.t-img::after { background: linear-gradient(180deg, rgba(0, 0, 0, .3) 0%, transparent 22%, transparent 50%, rgba(0, 0, 0, .8) 100%); }
+.t-cat, .t-state { color: #fff; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; background: rgba(255, 255, 255, .16); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28); gap: 5px; }
+.t-cat .ico { filter: brightness(0) invert(1); }
+.ticket.green .t-state { background: rgba(47, 74, 99, .85); }
+.ticket.yellow .t-state { background: rgba(255, 255, 255, .85); color: var(--ink); }
+.ticket.red .t-state { background: rgba(158, 27, 27, .85); }
+.t-over { justify-items: center; text-align: center; padding: 16px; gap: 4px; }
+.t-over .t-meta { justify-content: center; gap: 10px; font-weight: 500; letter-spacing: .16em; font-size: 10.5px; }
+.t-over .t-meta > span + span::before { content: '·'; margin-right: 10px; }
+.t-over .t-title { font-family: var(--display); font-weight: 600; font-size: clamp(22px, 2vw, 28px); line-height: 1.05; letter-spacing: -.02em; text-transform: uppercase; margin: 2px 0 8px; }
+.t-votes { border-top: 1px solid var(--line); }
+.t-votes::before, .t-votes::after { display: none; }
+.ticket.match { border: 0; box-shadow: 0 0 0 2px var(--cin), var(--shadow-lift); }
+.ticket.match .t-votes { background: var(--ink); }
+.ticket.match .vote .picker button[aria-pressed="true"] { color: var(--ink); }
 
 /* ===== BUDGET ===== */
 .totals { margin-bottom: 16px; }

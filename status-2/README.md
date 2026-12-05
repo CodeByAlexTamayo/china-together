@@ -2,6 +2,12 @@
 
 Side by side: open `/compare.html` (desktop 1440 × 900 and phone 390 × 844 at the same time).
 
+## What changed (places & consistency pass, Dec 2026)
+- Places: travel-magazine photo covers for all 7 sample places (`assets/thumb-*.webp`, Seedream 5.5), cards in the same design as the city cards (centred uppercase name, frosted chips, red ring for a Match, no ticket notches).
+- One colour per type everywhere: flight blue, hotel purple, activity red, food orange, extras grey (Kalender, planning, budget and places).
+- The old watercolour washes behind the section titles are gone, so every section opens with the same plain kicker + title.
+- Images carry a version number (`ASSET_V` in `js/app.js`): raise it when you replace a picture so browsers load the new one.
+
 ## What changed (cover & photo pass, Dec 2026)
 - Order: cover, route map, Kalender + planning, cities, budget, places, to-dos.
 - Cover: a new ink painting that is clearly China (Great Wall, Guilin karst peaks, river, two walkers). Big centred "CHINA" in Manrope 200 with wide spacing; the letters blur in one by one, then the 中国 seal, dates and route fade up.

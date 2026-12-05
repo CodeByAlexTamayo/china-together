@@ -84,13 +84,14 @@
   /* ---------- generated image layers (BRIEF §3.2c) ---------- */
   const ASSETS = {};
   const ASSET_LIST = ['city-beijing', 'city-xian', 'city-chengdu', 'city-shanghai', 'hero', 'map-wash', 'stroke-blue', 'wash-green', 'dragon', 'budget-lines', 'wash-teal', 'river',
-    'thumb-terracotta', 'thumb-forbidden', 'thumb-bund', 'thumb-tea', 'thumb-panda'];
+    'thumb-terracotta', 'thumb-forbidden', 'thumb-bund', 'thumb-tea', 'thumb-panda', 'thumb-duck', 'thumb-summer'];
+  const ASSET_V = '4';   // bump when a picture is replaced, so browsers fetch the new file
   function probeAssets() {
     return Promise.all(ASSET_LIST.map((name) => new Promise((res) => {
       const img = new Image();
       img.onload = () => { ASSETS[name] = img.src; res(); };
       img.onerror = () => res(); // keep the SVG placeholder
-      img.src = 'assets/' + name + '.webp';
+      img.src = 'assets/' + name + '.webp?v=' + ASSET_V;
     })));
   }
   function applyArtLayers() {
@@ -659,9 +660,11 @@
     return `<svg viewBox="0 0 84 84" aria-hidden="true"><rect width="84" height="84" fill="#EDF2F4"/><g filter="url(#wc)"><circle cx="38" cy="44" r="26" fill="${c}" opacity=".28"/><circle cx="52" cy="36" r="18" fill="#2B7574" opacity=".18"/></g>
       <path d="M0 66 L20 46 L32 56 L48 38 L62 52 L84 40 L84 84 L0 84Z" fill="#12484C" opacity=".22"/><use href="#c-${cat}" x="30" y="28" width="24" height="24" fill="none" stroke="#12484C" stroke-width="1.6"/></svg>`;
   }
+  const SAMPLE_THUMBS = { p_duck: 'duck', p_summer: 'summer' };
   function placeImg(p) {
     if (p.img) return `<img src="${esc(p.img)}" alt="">`;
-    if (p.thumb && ASSETS['thumb-' + p.thumb]) return `<img src="${ASSETS['thumb-' + p.thumb]}" alt="">`;
+    const t = p.thumb || SAMPLE_THUMBS[p.id];   // older saved data has no thumb for these two
+    if (t && ASSETS['thumb-' + t]) return `<img src="${ASSETS['thumb-' + t]}" alt="" loading="lazy">`;
     return placeholderImg(p.cat);
   }
   const prioVal = (p) => { const v = S.voteState(p); return v.k === 'match' ? 0 : v.avg ?? (p.votes.AT ?? p.votes.NL ?? 9) + 3; };

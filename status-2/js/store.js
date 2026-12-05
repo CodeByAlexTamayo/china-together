@@ -10,12 +10,12 @@
 
   /* ---------- reference lists ---------- */
   const CATS = {
-    vuelos:      { label: 'vuelos',      icon: '✈️', color: '#2F4A63', text: '#fff' },
-    hoteles:     { label: 'hoteles',     icon: '🏨', color: '#7A8590', text: '#fff' },
-    comida:      { label: 'comida',      icon: '🍜', color: '#9E1B1B', text: '#fff' },
-    actividades: { label: 'actividades', icon: '🎎', color: '#16191D', text: '#fff' },
-    extras:      { label: 'extras',      icon: '✨', color: '#A9B1B8', text: '#0E2931' },
-    colchon:     { label: 'colchón',     icon: '🛟', color: '#CDD2D6', text: '#0E2931' },
+    vuelos:      { label: 'vuelos',      icon: '✈️', color: '#2F6FB0', text: '#fff' },
+    hoteles:     { label: 'hoteles',     icon: '🏨', color: '#6C5FA7', text: '#fff' },
+    comida:      { label: 'comida',      icon: '🍜', color: '#D9822B', text: '#fff' },
+    actividades: { label: 'actividades', icon: '🎎', color: '#C0392B', text: '#fff' },
+    extras:      { label: 'extras',      icon: '✨', color: '#6B7680', text: '#fff' },
+    colchon:     { label: 'colchón',     icon: '🛟', color: '#A9B1B8', text: '#0E2931' },
   };
   const CAT_ORDER = ['vuelos', 'hoteles', 'comida', 'actividades', 'extras', 'colchon'];
 
@@ -74,9 +74,9 @@
           desc: 'Walk along the river when the lights come on.', price: 0, votes: { AT: 3, NL: 2 }, createdBy: 'NL' }),
       P({ id: 'p_tea', title: 'Tea & little streets', city: 'c_cd', cat: 'comida', thumb: 'tea',
           desc: "Teahouse in People's Park, then the old lanes.", price: 12, per: 'both', votes: { AT: 2, NL: 3 }, createdBy: 'AT' }),
-      P({ id: 'p_duck', title: 'Peking duck', city: 'c_bj', cat: 'comida',
+      P({ id: 'p_duck', title: 'Peking duck', city: 'c_bj', cat: 'comida', thumb: 'duck',
           desc: 'The classic, in an old restaurant.', price: 60, per: 'both', votes: { AT: 5, NL: 4 }, createdBy: 'NL' }),
-      P({ id: 'p_summer', title: 'Summer Palace', city: 'c_bj', cat: 'actividades',
+      P({ id: 'p_summer', title: 'Summer Palace', city: 'c_bj', cat: 'actividades', thumb: 'summer',
           desc: 'Lake, pavilions, boat ride.', price: 8, per: 'pp', votes: { AT: 2, NL: null }, createdBy: 'AT' }),
     ];
     const E = (o) => Object.assign({ id: uid('e'), title: '', cat: 'actividades', city: '', date: '', endDate: '', start: '', end: '',
