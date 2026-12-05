@@ -2,6 +2,13 @@
 
 Side by side: open `/compare.html` (desktop 1440 × 900 and phone 390 × 844 at the same time).
 
+## What changed (route & itinerary, Dec 2026)
+- Route: Cologne → Beijing (17–21 Apr) → Xi'an (21–24) → Chengdu (24–27, with a Chongqing day trip) → Shanghai (27–30) → Cologne.
+- A full 15-day example itinerary with trains, hotels, activities and food, plus cost estimates per item.
+- Budget: the €3,000 is for everything on the ground. A cost can be marked "outside the budget" (the international flights): it shows on its own line and is not counted.
+- An untouched example plan refreshes itself when the example changes (`SAMPLE_REV` in `js/store.js`).
+- **Real bookings never go into this repo.** The real flights live in `private/china-plan-private.json` (git-ignored). Load it on each device with Data (⋯) → Import.
+
 ## What changed (places & consistency pass, Dec 2026)
 - Places: travel-magazine photo covers for all 7 sample places (`assets/thumb-*.webp`, Seedream 5.5), cards in the same design as the city cards (centred uppercase name, frosted chips, red ring for a Match, no ticket notches).
 - One colour per type everywhere: flight blue, hotel purple, activity red, food orange, extras grey (Kalender, planning, budget and places).

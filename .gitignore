@@ -13,3 +13,6 @@ desktop.ini
 
 # Local copy of installed design skills (third-party)
 skills-snapshot/
+
+# Real bookings, prices and booking codes: only on this laptop, never on GitHub
+private/

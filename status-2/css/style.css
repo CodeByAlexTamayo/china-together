@@ -641,3 +641,11 @@ main { min-height: 100vh; }
 #cities > *:nth-child(4), #cards > *:nth-child(4) { transition-delay: .24s; }
 #cards > *:nth-child(n+5) { transition-delay: .3s; }
 @media (prefers-reduced-motion: reduce) { .motion .rv, .motion #cities.rv > *, .motion #cards.rv > * { opacity: 1; transform: none; } }
+
+/* international flights: noted, but outside the €3,000 */
+.b-outside { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding: 10px 14px; border-radius: var(--r-md, 12px); background: var(--sheet); border: 1px dashed var(--line-2); font-size: 12.5px; color: var(--muted); }
+.b-outside b { color: var(--ink); font-weight: 600; margin-right: 6px; }
+.b-outside .ico { width: 18px; height: 18px; flex: none; }
+.out-tag { color: #2F6FB0; font-weight: 600; }
+label.check { display: flex; align-items: center; gap: 8px; font-weight: 500; }
+label.check input { width: 18px; height: 18px; flex: none; }

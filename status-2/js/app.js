@@ -783,9 +783,10 @@
     const est = b.rows.reduce((s, r) => s + r.est, 0);
     const pct = (v) => Math.max(0, v / Math.max(1, b.total) * 100);
     $('#totals').innerHTML = `<div class="b-hero">
-        <div><div class="lab">Left to spend ${exampleTag()}</div><div class="big" style="color:${b.remaining < 0 ? 'var(--red)' : 'var(--ink)'}">${eur(b.remaining)}</div><div class="lab">of ${eur(b.total)} for both of us</div></div>
+        <div><div class="lab">Left to spend ${exampleTag()}</div><div class="big" style="color:${b.remaining < 0 ? 'var(--red)' : 'var(--ink)'}">${eur(b.remaining)}</div><div class="lab">of ${eur(b.total)} for both of us${b.outside.length ? ', flights not included' : ''}</div></div>
         <div class="b-mini"><div><b>${eur(b.used)}</b><span>used (committed + paid)</span></div><div><b>${eur(est)}</b><span>estimates, not counted yet</span></div></div></div>
-      <div class="stack" role="img" aria-label="${eur(b.used)} used of ${eur(b.total)}">${b.rows.filter((r) => r.used > 0).map((r) => `<i style="width:${pct(r.used)}%;background:${CATS[r.k].color}" title="${CATS[r.k].label}: ${eur(r.used)}"></i>`).join('')}<i class="est" style="width:${pct(est)}%"></i></div>`;
+      <div class="stack" role="img" aria-label="${eur(b.used)} used of ${eur(b.total)}">${b.rows.filter((r) => r.used > 0).map((r) => `<i style="width:${pct(r.used)}%;background:${CATS[r.k].color}" title="${CATS[r.k].label}: ${eur(r.used)}"></i>`).join('')}<i class="est" style="width:${pct(est)}%"></i></div>
+      ${b.outside.length ? `<div class="b-outside">${svgI('c-vuelos', CATS.vuelos.color)}<span><b>Outside the budget</b> ${b.outside.map((c) => `${esc(c.label)}: ${eur(S.toEur(c))}${c.per === 'pp' ? ` (${c.cur === 'CNY' ? '¥' : '€'}${c.amount} each)` : ''}`).join(' · ')}</span></div>` : ''}`;
     const max = Math.max(1, ...b.rows.map((r) => Math.max(r.alloc, r.used + r.est)));
     $('#bars').innerHTML = b.rows.map((r) => {
       const C = CATS[r.k], over = r.alloc > 0 && r.used > r.alloc;
@@ -801,7 +802,7 @@
       return [p ? p.title : '', e ? (e.date ? fmtD(e.date) : 'to schedule') : ''].filter(Boolean).join(' · ') || 'not linked';
     };
     $('#costList').innerHTML = d.costs.map((c) => `<div class="cost" style="--c:${CATS[c.cat].color}">
-      <div class="lbl"><b>${esc(c.label)}</b><small>${CATS[c.cat].icon} ${CATS[c.cat].label} · ${esc(linkName(c))}</small></div>
+      <div class="lbl"><b>${esc(c.label)}</b><small>${CATS[c.cat].icon} ${CATS[c.cat].label} · ${esc(linkName(c))}${c.outside ? ' · <span class="out-tag">outside budget</span>' : ''}</small></div>
       <div class="amt">${eur(S.toEur(c))}<small>${c.cur === 'CNY' ? '¥' + c.amount : '€' + c.amount}${c.per === 'pp' ? ' pp × 2' : ''}</small></div>
       <select data-cstatus="${c.id}" class="status-${c.status}" aria-label="Status of ${esc(c.label)}">${['estimate', 'committed', 'paid'].map((s) => `<option ${s === c.status ? 'selected' : ''}>${s}</option>`).join('')}</select>
       <button type="button" class="icon-btn" data-cedit="${c.id}" aria-label="Edit ${esc(c.label)}"><svg class="ico sm" viewBox="0 0 24 24"><path d="M5 19h4L19 9l-4-4L5 15z"/></svg></button></div>`).join('') || '<div class="tray-empty">No costs yet.</div>';
@@ -841,12 +842,13 @@
         <label>Status<select name="status">${['estimate', 'committed', 'paid'].map((s) => `<option ${s === c.status ? 'selected' : ''}>${s}</option>`).join('')}</select></label></div>
       <div class="grid2"><label>Linked event<select name="eventId"><option value="">None</option>${d.events.map((e) => `<option value="${e.id}" ${e.id === c.eventId ? 'selected' : ''}>${esc(e.title)}</option>`).join('')}</select></label>
         <label>Linked place<select name="placeId"><option value="">None</option>${d.places.map((p) => `<option value="${p.id}" ${p.id === c.placeId ? 'selected' : ''}>${esc(p.title)}</option>`).join('')}</select></label></div>
+      <label class="check"><input type="checkbox" name="outside" ${c.outside ? 'checked' : ''}> Outside the budget (paid separately, like the international flights)</label>
       <div class="hint">colchón is the reserve: move money out of it with “Transfer from colchón”.</div>
       <div class="actions">${isNew ? '' : '<button class="btn danger left" value="delete" formnovalidate>Delete</button>'}${cancelBtn}<button class="btn" value="ok">Save</button></div>`);
     if (!r) return;
     if (r.act === 'delete') { if (await confirmBox('Delete this cost?', `“${esc(c.label)}” is removed from the Budget. Linked places and events stay.`)) S.deleteCost(c.id); return; }
     const f = r.fd;
-    Object.assign(c, { label: f.label, cat: f.cat, amount: Number(f.amount), cur: f.cur, per: f.per, status: f.status, eventId: f.eventId, placeId: f.placeId });
+    Object.assign(c, { label: f.label, cat: f.cat, amount: Number(f.amount), cur: f.cur, per: f.per, status: f.status, eventId: f.eventId, placeId: f.placeId, outside: !!f.outside });
     // keep links two-way, one cost per event/place
     d.events.forEach((e) => { if (e.costId === c.id && e.id !== c.eventId) e.costId = ''; if (e.id === c.eventId) e.costId = c.id; });
     d.places.forEach((p) => { if (p.costId === c.id && p.id !== c.placeId) p.costId = ''; if (p.id === c.placeId) p.costId = c.id; });

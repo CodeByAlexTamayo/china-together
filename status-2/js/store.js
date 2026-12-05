@@ -40,6 +40,7 @@
 
   const TRIP_START = '2027-04-16';
   const TRIP_DAYS = 15;
+  const SAMPLE_REV = 2;   // bump when the example plan changes
 
   /* ---------- helpers ---------- */
   const uid = (p) => p + '_' + Math.random().toString(36).slice(2, 9);
@@ -54,71 +55,120 @@
 
   /* ---------- sample data (clearly labelled) ---------- */
   function sample() {
+    // Land in Beijing on the 17th (early morning), fly home from Shanghai on the 30th.
     const cities = [
-      { id: 'c_bj', name: 'Beijing',  zh: '北京', lon: 116.40, lat: 39.90, color: '#9E1B1B', from: '2027-04-16', to: '2027-04-20', order: 1 },
-      { id: 'c_xa', name: "Xi'an",    zh: '西安', lon: 108.94, lat: 34.34, color: '#2F4A63', from: '2027-04-20', to: '2027-04-23', order: 2 },
-      { id: 'c_cd', name: 'Chengdu',  zh: '成都', lon: 104.07, lat: 30.67, color: '#16191D', from: '2027-04-23', to: '2027-04-26', order: 3 },
-      { id: 'c_sh', name: 'Shanghai', zh: '上海', lon: 121.47, lat: 31.23, color: '#7A8590', from: '2027-04-26', to: '2027-04-30', order: 4 },
+      { id: 'c_bj', name: 'Beijing',  zh: '北京', lon: 116.40, lat: 39.90, color: '#9E1B1B', from: '2027-04-17', to: '2027-04-21', order: 1 },
+      { id: 'c_xa', name: "Xi'an",    zh: '西安', lon: 108.94, lat: 34.34, color: '#2F4A63', from: '2027-04-21', to: '2027-04-24', order: 2 },
+      { id: 'c_cd', name: 'Chengdu',  zh: '成都', lon: 104.07, lat: 30.67, color: '#16191D', from: '2027-04-24', to: '2027-04-27', order: 3 },
+      { id: 'c_sh', name: 'Shanghai', zh: '上海', lon: 121.47, lat: 31.23, color: '#7A8590', from: '2027-04-27', to: '2027-04-30', order: 4 },
     ];
     const P = (o) => Object.assign({ id: uid('p'), desc: '', link: '', notes: '', price: 0, cur: 'EUR', per: 'pp',
       date: '', time: '', createdBy: 'AT', votes: { AT: null, NL: null }, img: '', thumb: '', eventId: '', costId: '' }, o);
+    // prices are rough 2026 ticket prices in yuan, check before booking
     const places = [
-      P({ id: 'p_terra', title: 'Terracotta Army', city: 'c_xa', cat: 'actividades', thumb: 'terracotta',
-          desc: '8,000 clay warriors. Go early, before the tour buses.', price: 30, per: 'pp', date: '2027-04-21', time: '08:30',
-          votes: { AT: 1, NL: 1 }, createdBy: 'AT', link: 'https://example.com' }),
-      P({ id: 'p_panda', title: 'Giant Panda Base', city: 'c_cd', cat: 'actividades', thumb: 'panda',
-          desc: 'Morning feeding time, the pandas are most active.', price: 15, per: 'pp', votes: { AT: 1, NL: 1 }, createdBy: 'NL' }),
       P({ id: 'p_forbid', title: 'Forbidden City', city: 'c_bj', cat: 'actividades', thumb: 'forbidden',
-          desc: 'Palace museum. Tickets sell out, book ahead.', price: 9, per: 'pp', votes: { AT: 2, NL: 1 }, createdBy: 'AT' }),
+          desc: 'Palace museum. Tickets open 7 days ahead and sell out: book on the official site. Closed on Mondays.', price: 60, cur: 'CNY', per: 'pp',
+          date: '2027-04-18', time: '08:30', votes: { AT: 1, NL: 1 }, createdBy: 'AT' }),
+      P({ id: 'p_terra', title: 'Terracotta Army', city: 'c_xa', cat: 'actividades', thumb: 'terracotta',
+          desc: '8,000 clay warriors. Go early, before the tour buses. About 1 h from the city.', price: 120, cur: 'CNY', per: 'pp',
+          date: '2027-04-22', time: '08:30', votes: { AT: 1, NL: 1 }, createdBy: 'AT' }),
+      P({ id: 'p_panda', title: 'Giant Panda Base', city: 'c_cd', cat: 'actividades', thumb: 'panda',
+          desc: 'Morning feeding time, the pandas are most active. Be there at opening.', price: 55, cur: 'CNY', per: 'pp',
+          date: '2027-04-25', time: '07:30', votes: { AT: 1, NL: 1 }, createdBy: 'NL' }),
       P({ id: 'p_bund', title: 'The Bund at night', city: 'c_sh', cat: 'actividades', thumb: 'bund',
           desc: 'Walk along the river when the lights come on.', price: 0, votes: { AT: 3, NL: 2 }, createdBy: 'NL' }),
       P({ id: 'p_tea', title: 'Tea & little streets', city: 'c_cd', cat: 'comida', thumb: 'tea',
-          desc: "Teahouse in People's Park, then the old lanes.", price: 12, per: 'both', votes: { AT: 2, NL: 3 }, createdBy: 'AT' }),
+          desc: "Teahouse in People's Park, then Kuanzhai Alley.", price: 60, cur: 'CNY', per: 'both', votes: { AT: 2, NL: 3 }, createdBy: 'AT' }),
       P({ id: 'p_duck', title: 'Peking duck', city: 'c_bj', cat: 'comida', thumb: 'duck',
-          desc: 'The classic, in an old restaurant.', price: 60, per: 'both', votes: { AT: 5, NL: 4 }, createdBy: 'NL' }),
+          desc: 'The classic, in an old restaurant.', price: 450, cur: 'CNY', per: 'both', votes: { AT: 5, NL: 4 }, createdBy: 'NL' }),
       P({ id: 'p_summer', title: 'Summer Palace', city: 'c_bj', cat: 'actividades', thumb: 'summer',
-          desc: 'Lake, pavilions, boat ride.', price: 8, per: 'pp', votes: { AT: 2, NL: null }, createdBy: 'AT' }),
+          desc: 'Lake, pavilions, boat ride.', price: 60, cur: 'CNY', per: 'pp', votes: { AT: 2, NL: null }, createdBy: 'AT' }),
     ];
     const E = (o) => Object.assign({ id: uid('e'), title: '', cat: 'actividades', city: '', date: '', endDate: '', start: '', end: '',
       owner: 'both', notes: '', link: '', status: 'idea', placeId: '', costId: '', noLongerMatch: false, tzStart: 'UTC+8', tzEnd: 'UTC+8' }, o);
     const events = [
-      E({ id: 'e_fl1', title: 'FRA → PEK', cat: 'vuelos', city: 'c_bj', date: '2027-04-16', start: '05:30', end: '06:30', status: 'booked',
-          notes: 'Departs 15 Apr 13:40 Frankfurt time (UTC+2). Times here are arrival, China time.', tzStart: 'UTC+8', tzEnd: 'UTC+8', costId: 'k_fl1' }),
-      E({ id: 'e_h1', title: 'Hutong courtyard hotel', cat: 'hoteles', city: 'c_bj', date: '2027-04-16', endDate: '2027-04-20', status: 'booked', costId: 'k_h1' }),
-      E({ id: 'e_wall', title: 'Great Wall, Mutianyu', cat: 'actividades', city: 'c_bj', date: '2027-04-18', start: '08:00', end: '13:00', owner: 'both' }),
-      E({ id: 'e_tr1', title: "Train Beijing → Xi'an", cat: 'vuelos', city: 'c_xa', date: '2027-04-20', start: '09:00', end: '13:30', status: 'idea', owner: 'NL' }),
-      E({ id: 'e_h2', title: "Hotel near Xi'an city wall", cat: 'hoteles', city: 'c_xa', date: '2027-04-20', endDate: '2027-04-23', status: 'paid', costId: 'k_h2' }),
-      E({ id: 'e_noodle', title: 'Biangbiang noodles', cat: 'comida', city: 'c_xa', date: '2027-04-21', start: '12:30', end: '13:30' }),
-      E({ id: 'e_wall2', title: 'City wall by bike', cat: 'actividades', city: 'c_xa', date: '2027-04-21', start: '15:00', end: '17:00', owner: 'AT' }),
-      E({ id: 'e_fl2', title: "Flight Xi'an → Chengdu", cat: 'vuelos', city: 'c_cd', date: '2027-04-23', start: '10:00', end: '11:30' }),
-      E({ id: 'e_h3', title: 'Chengdu hotel', cat: 'hoteles', city: 'c_cd', date: '2027-04-23', endDate: '2027-04-26', status: 'idea' }),
-      E({ id: 'e_hotpot', title: 'Hotpot dinner', cat: 'comida', city: 'c_cd', date: '2027-04-24', start: '19:00', end: '21:00', owner: 'both' }),
-      E({ id: 'e_fl3', title: 'Flight Chengdu → Shanghai', cat: 'vuelos', city: 'c_sh', date: '2027-04-26', start: '11:00', end: '13:45' }),
-      E({ id: 'e_h4', title: 'Shanghai hotel', cat: 'hoteles', city: 'c_sh', date: '2027-04-26', endDate: '2027-04-30', status: 'idea' }),
-      E({ id: 'e_fl4', title: 'PVG → FRA', cat: 'vuelos', city: 'c_sh', date: '2027-04-30', start: '12:00', end: '18:30', status: 'booked',
-          notes: 'Arrives 30 Apr 18:30 Frankfurt time (UTC+2).', tzEnd: 'UTC+2', costId: 'k_fl2' }),
+      // travel
+      E({ id: 'e_fl1', title: 'Flight Cologne → Beijing, via Istanbul', cat: 'vuelos', city: 'c_bj', date: '2027-04-16', status: 'booked',
+          notes: 'Lands in Beijing the next morning (17 Apr). Flight numbers and times live in your private plan file, not on the public site.', tzStart: 'UTC+2' }),
+      E({ id: 'e_tr1', title: "Train Beijing → Xi'an", cat: 'vuelos', city: 'c_xa', date: '2027-04-21', start: '09:00', end: '13:30', costId: 'k_tr1',
+          notes: 'High-speed G train from Beijing West, about 4.5 h. Tickets open 15 days ahead (12306 or Trip.com).' }),
+      E({ id: 'e_tr2', title: 'Train Xi\'an → Chengdu', cat: 'vuelos', city: 'c_cd', date: '2027-04-24', start: '10:00', end: '13:30', costId: 'k_tr2',
+          notes: 'High-speed train through the mountains, about 3.5 h.' }),
+      E({ id: 'e_fl3', title: 'Flight Chengdu → Shanghai', cat: 'vuelos', city: 'c_sh', date: '2027-04-27', start: '10:00', end: '12:45', costId: 'k_fl3',
+          notes: 'About 2.5 h. The train takes 11+ h, so flying saves a day.' }),
+      E({ id: 'e_fl4', title: 'Flight Shanghai → Cologne, via Istanbul', cat: 'vuelos', city: 'c_sh', date: '2027-04-30', status: 'booked',
+          notes: 'Very early departure from Pudong (PVG): book a taxi the night before. Details in your private plan file.', tzEnd: 'UTC+2' }),
+      // hotels
+      E({ id: 'e_h1', title: 'Hotel in Beijing, near the hutongs', cat: 'hoteles', city: 'c_bj', date: '2027-04-17', endDate: '2027-04-21', costId: 'k_h1',
+          notes: 'Dongcheng: walkable to the Forbidden City. Ask for early check-in (we land at dawn).' }),
+      E({ id: 'e_h2', title: "Hotel inside Xi'an city wall", cat: 'hoteles', city: 'c_xa', date: '2027-04-21', endDate: '2027-04-24', costId: 'k_h2' }),
+      E({ id: 'e_h3', title: 'Chengdu hotel, Chunxi Road area', cat: 'hoteles', city: 'c_cd', date: '2027-04-24', endDate: '2027-04-27', costId: 'k_h3' }),
+      E({ id: 'e_h4', title: 'Shanghai hotel, near the Bund', cat: 'hoteles', city: 'c_sh', date: '2027-04-27', endDate: '2027-04-30', costId: 'k_h4' }),
+      // Beijing
+      E({ id: 'e_hut', title: 'Hutongs + Jingshan Park at sunset', city: 'c_bj', date: '2027-04-17', start: '15:00', end: '18:30', notes: 'Easy first day after the night flight.' }),
+      E({ id: 'e_qian', title: 'Qianmen street food', cat: 'comida', city: 'c_bj', date: '2027-04-18', start: '18:30', end: '20:00' }),
+      E({ id: 'e_wall', title: 'Great Wall, Mutianyu', city: 'c_bj', date: '2027-04-19', start: '07:30', end: '15:00', costId: 'k_wall',
+          notes: 'Day trip, about 1.5 h each way. Cable car up, toboggan down.' }),
+      E({ id: 'e_toh', title: 'Temple of Heaven, morning tai chi', city: 'c_bj', date: '2027-04-20', start: '08:00', end: '10:30', costId: 'k_toh' }),
+      E({ id: 'e_spal', title: 'Summer Palace, boat on the lake', city: 'c_bj', date: '2027-04-20', start: '13:30', end: '17:00' }),
+      E({ id: 'e_duckd', title: 'Peking duck dinner', cat: 'comida', city: 'c_bj', date: '2027-04-20', start: '19:00', end: '21:00' }),
+      // Xi'an
+      E({ id: 'e_mq', title: 'Muslim Quarter food street', cat: 'comida', city: 'c_xa', date: '2027-04-21', start: '18:30', end: '20:30' }),
+      E({ id: 'e_goose', title: 'Big Wild Goose Pagoda, fountain show', city: 'c_xa', date: '2027-04-22', start: '20:00', end: '21:00' }),
+      E({ id: 'e_bike', title: 'City wall by bike', city: 'c_xa', date: '2027-04-23', start: '09:00', end: '11:30', costId: 'k_bike' }),
+      E({ id: 'e_noodle', title: 'Biangbiang noodles', cat: 'comida', city: 'c_xa', date: '2027-04-23', start: '12:30', end: '13:30' }),
+      E({ id: 'e_shm', title: 'Shaanxi History Museum', city: 'c_xa', date: '2027-04-23', start: '14:30', end: '17:00', notes: 'Free, but book a time slot.' }),
+      // Chengdu
+      E({ id: 'e_hotpot', title: 'Sichuan hotpot', cat: 'comida', city: 'c_cd', date: '2027-04-24', start: '19:00', end: '21:00' }),
+      E({ id: 'e_opera', title: 'Sichuan opera, face changing', city: 'c_cd', date: '2027-04-25', start: '19:30', end: '21:00', costId: 'k_opera' }),
+      E({ id: 'e_cq', title: 'Day trip: Chongqing, the futuristic mountain city', city: 'c_cd', date: '2027-04-26', start: '08:00', end: '21:00', costId: 'k_cq',
+          notes: '1 h by high-speed train. Hongyadong at night, the monorail through a building (Liziba), river views. Optional: swap for the Leshan Giant Buddha.' }),
+      // Shanghai
+      E({ id: 'e_cruise', title: 'Huangpu river cruise at night', city: 'c_sh', date: '2027-04-27', start: '19:30', end: '21:00', costId: 'k_cruise' }),
+      E({ id: 'e_yu', title: 'Yu Garden + old town', city: 'c_sh', date: '2027-04-28', start: '09:00', end: '12:00', costId: 'k_yu' }),
+      E({ id: 'e_tower', title: 'Shanghai Tower, sunset from the top', city: 'c_sh', date: '2027-04-28', start: '17:00', end: '19:00', costId: 'k_tower' }),
+      E({ id: 'e_fc', title: 'French Concession, Wukang Road, cafés', city: 'c_sh', date: '2027-04-29', start: '10:00', end: '15:00' }),
+      E({ id: 'e_bye', title: 'Farewell dinner', cat: 'comida', city: 'c_sh', date: '2027-04-29', start: '19:00', end: '21:00' }),
     ];
+    // Estimates for the €3,000 (both of us). International flights are outside this budget.
     const K = (o) => Object.assign({ id: uid('k'), label: '', cat: 'extras', amount: 0, cur: 'EUR', per: 'both', status: 'estimate', placeId: '', eventId: '' }, o);
     const costs = [
-      K({ id: 'k_fl1', label: 'Flight FRA → PEK (2 people)', cat: 'vuelos', amount: 980, status: 'paid', eventId: 'e_fl1' }),
-      K({ id: 'k_fl2', label: 'Flight PVG → FRA (2 people)', cat: 'vuelos', amount: 620, status: 'committed', eventId: 'e_fl4' }),
-      K({ id: 'k_h1', label: 'Hutong courtyard hotel, 4 nights', cat: 'hoteles', amount: 420, status: 'committed', eventId: 'e_h1' }),
-      K({ id: 'k_h2', label: "Xi'an hotel, 3 nights", cat: 'hoteles', amount: 1650, cur: 'CNY', status: 'paid', eventId: 'e_h2' }),
-      K({ id: 'k_misc', label: 'eSIM for 2', cat: 'extras', amount: 30, status: 'estimate' }),
+      K({ id: 'k_h1', label: 'Beijing hotel, 4 nights', cat: 'hoteles', amount: 360, eventId: 'e_h1' }),
+      K({ id: 'k_h2', label: "Xi'an hotel, 3 nights", cat: 'hoteles', amount: 225, eventId: 'e_h2' }),
+      K({ id: 'k_h3', label: 'Chengdu hotel, 3 nights', cat: 'hoteles', amount: 225, eventId: 'e_h3' }),
+      K({ id: 'k_h4', label: 'Shanghai hotel, 3 nights', cat: 'hoteles', amount: 330, eventId: 'e_h4' }),
+      K({ id: 'k_tr1', label: "Train Beijing → Xi'an, 2nd class", cat: 'vuelos', amount: 515, cur: 'CNY', per: 'pp', eventId: 'e_tr1' }),
+      K({ id: 'k_tr2', label: "Train Xi'an → Chengdu, 2nd class", cat: 'vuelos', amount: 263, cur: 'CNY', per: 'pp', eventId: 'e_tr2' }),
+      K({ id: 'k_fl3', label: 'Flight Chengdu → Shanghai', cat: 'vuelos', amount: 90, per: 'pp', eventId: 'e_fl3' }),
+      K({ id: 'k_food', label: 'Food & drinks, 14 days (about €40 a day for two)', cat: 'comida', amount: 560 }),
+      K({ id: 'k_wall', label: 'Great Wall: entry, cable car, bus', cat: 'actividades', amount: 200, cur: 'CNY', per: 'pp', eventId: 'e_wall' }),
+      K({ id: 'k_toh', label: 'Temple of Heaven', cat: 'actividades', amount: 34, cur: 'CNY', per: 'pp', eventId: 'e_toh' }),
+      K({ id: 'k_bike', label: "Xi'an city wall + bike", cat: 'actividades', amount: 100, cur: 'CNY', per: 'pp', eventId: 'e_bike' }),
+      K({ id: 'k_opera', label: 'Sichuan opera', cat: 'actividades', amount: 180, cur: 'CNY', per: 'pp', eventId: 'e_opera' }),
+      K({ id: 'k_cq', label: 'Chongqing day trip, train return', cat: 'actividades', amount: 200, cur: 'CNY', per: 'pp', eventId: 'e_cq' }),
+      K({ id: 'k_cruise', label: 'Huangpu river cruise', cat: 'actividades', amount: 120, cur: 'CNY', per: 'pp', eventId: 'e_cruise' }),
+      K({ id: 'k_yu', label: 'Yu Garden', cat: 'actividades', amount: 40, cur: 'CNY', per: 'pp', eventId: 'e_yu' }),
+      K({ id: 'k_tower', label: 'Shanghai Tower', cat: 'actividades', amount: 180, cur: 'CNY', per: 'pp', eventId: 'e_tower' }),
+      K({ id: 'k_local', label: 'Metro, DiDi taxis, airport trains', cat: 'extras', amount: 150 }),
+      K({ id: 'k_misc', label: 'eSIM for 2', cat: 'extras', amount: 30 }),
     ];
     const T = (title, owner, due, done) => ({ id: uid('t'), title, owner, due, done: !!done, notes: '', link: '', suggestion: true });
     return {
       version: 1,
       sample: true,
+      sampleRev: SAMPLE_REV,
       cities, places, events, costs,
       budget: {
-        alloc: { vuelos: 1500, hoteles: 650, comida: 350, actividades: 200, extras: 100, colchon: 200 },
+        // €3,000 for both of us, international flights NOT included (they are marked "outside")
+        alloc: { vuelos: 400, hoteles: 1150, comida: 650, actividades: 400, extras: 200, colchon: 200 },
         rate: { cnyPerEur: 7.8, date: '2026-12-01' },
         transfers: [],
       },
       todos: [
         T('Agree the route', 'both', '2026-12-10', true),
-        T('Compare flights', 'AT', '2026-12-15', true),
+        T('Book flights', 'AT', '2026-12-01', true),
+        T('Book Forbidden City tickets (open 7 days ahead)', 'AT', '2027-04-11'),
+        T('Book train tickets (open 15 days ahead)', 'NL', '2027-04-06'),
         T('Check visa / entry rules', 'NL', '2026-12-20', true),
         T('Shortlist hotels', 'AT', '2027-01-10'),
         T('Set up Alipay + WeChat Pay', 'NL', '2027-03-01'),
@@ -134,7 +184,6 @@
       ],
       links: [
         { id: uid('l'), title: 'Example: Chinese embassy, visa info', url: 'https://example.com', note: 'Replace with the real link' },
-        { id: uid('l'), title: 'Example: flight booking confirmation', url: 'https://example.com', note: '' },
       ],
     };
   }
@@ -144,7 +193,7 @@
   const listeners = [];
   function load() {
     try { data = JSON.parse(localStorage.getItem(KEY)); } catch (e) { data = null; }
-    if (!data || data.version !== 1) { data = freshSample(); persist(); }
+    if (!data || data.version !== 1 || (data.sample && data.sampleRev !== SAMPLE_REV)) { data = freshSample(); persist(); }
   }
   function freshSample() {
     data = sample();
@@ -226,14 +275,15 @@
   function budgetSummary() {
     const alloc = effectiveAlloc();
     const rows = CAT_ORDER.map((k) => {
-      const cs = data.costs.filter((c) => c.cat === k);
+      const cs = data.costs.filter((c) => c.cat === k && !c.outside);
       const used = cs.filter((c) => c.status !== 'estimate').reduce((s, c) => s + toEur(c), 0); // committed + paid, once
       const est = cs.filter((c) => c.status === 'estimate').reduce((s, c) => s + toEur(c), 0);
       return { k, alloc: alloc[k] || 0, used, est };
     });
     const total = Object.values(data.budget.alloc).reduce((s, v) => s + (Number(v) || 0), 0);
     const used = rows.reduce((s, r) => s + r.used, 0);
-    return { rows, total, used, remaining: total - used };
+    const outside = data.costs.filter((c) => c.outside);
+    return { rows, total, used, remaining: total - used, outside, outsideSum: outside.reduce((s, c) => s + toEur(c), 0) };
   }
 
   /* ---------- public API ---------- */
