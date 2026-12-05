@@ -7,6 +7,7 @@ Side by side: open `/compare.html` (desktop 1440 × 900 and phone 390 × 844 at 
 - A full 15-day example itinerary with trains, hotels, activities and food, plus cost estimates per item.
 - Budget: the €3,000 is for everything on the ground. A cost can be marked "outside the budget" (the international flights): it shows on its own line and is not counted.
 - An untouched example plan refreshes itself when the example changes (`SAMPLE_REV` in `js/store.js`).
+- Scripts and styles carry `?v=` in `index.html`: raise it on each publish so phones don't keep old code.
 - **Real bookings never go into this repo.** The real flights live in `private/china-plan-private.json` (git-ignored). Load it on each device with Data (⋯) → Import.
 
 ## What changed (places & consistency pass, Dec 2026)
